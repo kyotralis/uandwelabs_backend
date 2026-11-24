@@ -1213,7 +1213,9 @@ export const DEFAULT_CMS_DATA = {
   "termsOfService": {
     "contact": {
     "contactEmail": "legal@uandwelabs.com",
-    "label": "Compliance Desk",
+      "securityEmail": "security@uandwelabs.com",
+      "officeTitle": "Office of General Counsel & Regulatory Affairs",
+      "label": "Compliance Desk",
     "deskDescription": "Questions regarding master enterprise agreements (MSA) or custom hardware SLAs:"
 },
   "hero": {
