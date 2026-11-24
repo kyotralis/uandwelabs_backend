@@ -10,9 +10,9 @@
       "twitter": "https://x.com/uandwelabs"
     },
     "footerTagline": "We bridge generative intelligence, environmental physics, and precision engineering to design sustainable, future-ready realities.",
-    "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505972/uandwelabs/cms/logo_1795505971242.png",
+    "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433842/uandwelabs/cms/uandwe_logo_1795433840415.png",
     "header": {
-      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505972/uandwelabs/cms/logo_1795505971242.png",
+      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433842/uandwelabs/cms/uandwe_logo_1795433840415.png",
       "companyName": "UANDWE Labs",
       "regionText": "India",
       "signInText": "Sign In",
@@ -28,7 +28,7 @@
       "buttonText": "Explore Open Careers"
     },
     "footer": {
-      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505972/uandwelabs/cms/logo_1795505971242.png",
+      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433842/uandwelabs/cms/uandwe_logo_1795433840415.png",
       "companyName": "UANDWE Labs",
       "footerTagline": "We bridge generative intelligence, environmental physics, and precision engineering to design sustainable, future-ready realities.",
       "copyrightText": "© 2026 uandwelabs. All rights reserved.",
@@ -1259,8 +1259,7 @@
         "title": "9. Legal Desk, Notices & Institutional Inquiries",
         "content": "All statutory legal notices, formal summons, patent inquiries, and custom Master Services Agreement requests must be addressed in writing to:\nOffice of General Counsel & Regulatory Affairs\nUandWe Labs Private Limited\nAdvanced Hardware & Physical AI Campus\nBengaluru, Karnataka 560001, Republic of India",
         "bulletPoints": "",
-        "contactEmail": "legal@uandwelabs.com",
-        "securityEmail": "security@uandwelabs.com"
+        "contactEmail": "legal@uandwelabs.com"
       }
     ]
   }
