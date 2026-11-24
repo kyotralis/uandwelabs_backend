@@ -17,6 +17,7 @@ const allowedOrigins = [
   'http://localhost:5175',
   'https://uandwelabs.vercel.app',
   'https://uandwelabs-backend.vercel.app',
+  'https://uandwelabs-admin-rho.vercel.app'
 ];
 
 const corsOptions = {
