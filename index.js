@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import authRoutes from './routes/auth.js';
 import cmsRoutes from './routes/cms.js';
 import ttsRoutes from './routes/tts.js';
+import contactRoutes from './routes/contact.js';
 import { initNeo4j, closeNeo4j } from './config/neo4j.js';
 
 dotenv.config();
@@ -56,6 +57,7 @@ app.get('/', (req, res) => {
       health: '/api/health',
       cms: '/api/cms',
       auth: '/api/auth',
+      contact: '/api/contact',
     },
   });
 });
@@ -74,6 +76,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/cms', cmsRoutes);
 app.use('/api/tts', ttsRoutes);
+app.use('/api/contact', contactRoutes);
 
 // 404 handler for unknown routes
 app.use((req, res) => {
