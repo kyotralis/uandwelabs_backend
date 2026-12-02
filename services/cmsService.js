@@ -211,7 +211,7 @@ export async function updateCmsContent(nextData, updatedBy = 'admin') {
       10000
     );
     neo4jSaved = true;
-    console.log('[CMS Service] Successfully synchronized CMS data to Neo4j');
+    // console.log('[CMS Service] Successfully synchronized CMS data to Neo4j');
   } catch (neoErr) {
     console.warn('[CMS Service] Neo4j write failed or timed out (saved to local file):', neoErr.message);
   }
