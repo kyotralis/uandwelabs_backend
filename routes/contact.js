@@ -1,12 +1,13 @@
 import express from 'express';
 import { sendContactInquiryEmail } from '../services/emailService.js';
+import { getCmsContent } from '../services/cmsService.js';
 
 const router = express.Router();
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * POST /api/contact
- * Sends a homepage inquiry email directly to recruit@uandwelabs.com.
+ * Sends a homepage inquiry email directly to the configured contactSection recipient (default: recruit@uandwelabs.com).
  */
 router.post('/', async (req, res) => {
   try {
@@ -35,11 +36,22 @@ router.post('/', async (req, res) => {
       });
     }
 
+    let configuredRecipient = '';
+    try {
+      const cms = await getCmsContent();
+      const candidate = String(cms?.data?.home?.contactSection?.recipientEmail || '').trim();
+      if (candidate && EMAIL_PATTERN.test(candidate)) {
+        configuredRecipient = candidate;
+      }
+    } catch {
+      // Fallback safely to default recipient
+    }
+
     const result = await sendContactInquiryEmail({
       name,
       email,
       message,
-      recipient: process.env.CONTACT_RECIPIENT_EMAIL || 'recruit@uandwelabs.com',
+      recipient: configuredRecipient || process.env.CONTACT_RECIPIENT_EMAIL || 'recruit@uandwelabs.com',
     });
 
     return res.status(200).json({
