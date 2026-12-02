@@ -67,7 +67,23 @@ export async function initNeo4j() {
         CREATE CONSTRAINT otp_email_unique IF NOT EXISTS
         FOR (o:OtpVerification) REQUIRE o.email IS UNIQUE
       `);
-      console.log('[Neo4j] Schema constraints "user_email_unique", "user_id_unique" & "otp_email_unique" ensured');
+
+      // Analytics unique constraints & indexes
+      await session.run(`CREATE CONSTRAINT visitor_id_unique IF NOT EXISTS FOR (v:Visitor) REQUIRE v.visitorId IS UNIQUE`);
+      await session.run(`CREATE CONSTRAINT session_id_unique IF NOT EXISTS FOR (s:Session) REQUIRE s.sessionId IS UNIQUE`);
+      await session.run(`CREATE CONSTRAINT page_path_unique IF NOT EXISTS FOR (p:Page) REQUIRE p.path IS UNIQUE`);
+      await session.run(`CREATE CONSTRAINT pageview_id_unique IF NOT EXISTS FOR (pv:PageView) REQUIRE pv.pageViewId IS UNIQUE`);
+      await session.run(`CREATE CONSTRAINT event_id_unique IF NOT EXISTS FOR (e:Event) REQUIRE e.eventId IS UNIQUE`);
+
+      await session.run(`CREATE INDEX session_started_idx IF NOT EXISTS FOR (s:Session) ON (s.startedAt)`);
+      await session.run(`CREATE INDEX session_status_idx IF NOT EXISTS FOR (s:Session) ON (s.status)`);
+      await session.run(`CREATE INDEX session_last_activity_idx IF NOT EXISTS FOR (s:Session) ON (s.lastActivityAt)`);
+      await session.run(`CREATE INDEX pageview_entered_idx IF NOT EXISTS FOR (pv:PageView) ON (pv.enteredAt)`);
+      await session.run(`CREATE INDEX pageview_path_idx IF NOT EXISTS FOR (pv:PageView) ON (pv.path)`);
+      await session.run(`CREATE INDEX event_timestamp_idx IF NOT EXISTS FOR (e:Event) ON (e.timestamp)`);
+      await session.run(`CREATE INDEX event_name_idx IF NOT EXISTS FOR (e:Event) ON (e.name)`);
+
+      console.log('[Neo4j] Core & Analytics schema constraints and indexes ensured');
 
       // Migrate any existing users with non-conforming IDs (e.g. UUIDs) to user_uandwelabs_user<N>
       try {
@@ -87,10 +103,6 @@ export async function initNeo4j() {
             `, { email, newId });
             console.log(`[Neo4j Migration] Migrated user ${email} to ${newId}`);
           }
-          await session.run(`
-            MERGE (s:UserSequence { id: 'user_id_sequence' })
-            SET s.counter = $count
-          `, { count: unmigrated.records.length });
         }
       } catch (migErr) {
         console.warn('[Neo4j Migration] Optional migration notice:', migErr.message);
