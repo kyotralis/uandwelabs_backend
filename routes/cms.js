@@ -37,6 +37,7 @@ function requireAdminPasscode(req, res, next) {
 router.get('/', async (req, res) => {
   try {
     const result = await getCmsContent();
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     res.json({
       success: true,
       data: result.data,
