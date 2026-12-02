@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { UserModel } from '../models/userModel.js';
-import { generateToken, verifyToken } from '../middleware/auth.js';
+import { generateToken, verifyToken, setAuthCookie, clearAuthCookie } from '../middleware/auth.js';
 import { sendOtpEmail } from '../services/emailService.js';
 import { readQuery, writeQuery } from '../config/neo4j.js';
 
@@ -306,17 +306,17 @@ router.post('/verify-otp', async (req, res) => {
     // Record login event and increment workspace stats
     await UserModel.recordLogin(user.id, targetProduct, 'google');
 
-    // Generate authenticated JWT session token
+    // Generate authenticated JWT session token and set HttpOnly cookie
     const token = generateToken({
       id: user.id,
       email: user.email,
       role: user.role,
     });
+    setAuthCookie(req, res, token);
 
     return res.json({
       success: true,
       message: 'Email successfully verified.',
-      token,
       user,
     });
   } catch (error) {
@@ -423,17 +423,17 @@ router.post('/register', async (req, res) => {
       selectedProduct,
     });
 
-    // Generate JWT token
+    // Generate JWT token and set HttpOnly cookie
     const token = generateToken({
       id: newUser.id,
       email: newUser.email,
       role: newUser.role,
     });
+    setAuthCookie(req, res, token);
 
     return res.status(201).json({
       success: true,
       message: 'Account created successfully.',
-      token,
       user: {
         id: newUser.id,
         email: newUser.email,
@@ -506,17 +506,17 @@ router.post('/login', async (req, res) => {
     const targetProduct = product || user.selectedProduct || 'ananda';
     const updatedUser = await UserModel.recordLogin(user.id, targetProduct, 'password');
 
-    // Generate JWT token
+    // Generate JWT token and set HttpOnly cookie
     const token = generateToken({
       id: user.id,
       email: user.email,
       role: user.role,
     });
+    setAuthCookie(req, res, token);
 
     return res.json({
       success: true,
       message: 'Signed in successfully.',
-      token,
       user: {
         id: user.id,
         email: user.email,
@@ -543,28 +543,6 @@ router.post('/login', async (req, res) => {
 });
 
 /**
- * @route   GET /api/auth/workspace-stats
- * @desc    Get aggregated login counts per product/workspace
- * @access  Public
- */
-router.get('/workspace-stats', async (req, res) => {
-  try {
-    const stats = await UserModel.getWorkspaceStats();
-    return res.json({
-      success: true,
-      stats,
-    });
-  } catch (error) {
-    console.error('[Auth workspace-stats Error]:', error);
-    return res.status(500).json({
-      success: false,
-      message: 'Failed to retrieve workspace statistics.',
-      error: error.message,
-    });
-  }
-});
-
-/**
  * @route   GET /api/auth/me
  * @desc    Get current authenticated user profile
  * @access  Private (JWT Required)
@@ -573,8 +551,10 @@ router.get('/me', verifyToken, async (req, res) => {
   try {
     const user = await UserModel.findById(req.user.id);
     if (!user) {
-      return res.status(404).json({
+      clearAuthCookie(req, res);
+      return res.json({
         success: false,
+        user: null,
         message: 'User profile not found.',
       });
     }
@@ -594,11 +574,38 @@ router.get('/me', verifyToken, async (req, res) => {
 });
 
 /**
+ * @route   POST /api/auth/switch-product
+ * @desc    Persist user's active product workspace in Neo4j
+ * @access  Private (JWT Required)
+ */
+router.post('/switch-product', verifyToken, async (req, res) => {
+  try {
+    const { product } = req.body;
+    if (!product) {
+      return res.status(400).json({ success: false, message: 'Product key is required.' });
+    }
+    const updatedUser = await UserModel.recordLogin(req.user.id, product, 'switch');
+    return res.json({
+      success: true,
+      user: updatedUser,
+    });
+  } catch (error) {
+    console.error('[Auth switch-product Error]:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to switch product.',
+      error: error.message,
+    });
+  }
+});
+
+/**
  * @route   POST /api/auth/logout
- * @desc    Logout user (cleans client state)
+ * @desc    Logout user (clears HttpOnly session cookie)
  * @access  Public
  */
 router.post('/logout', (req, res) => {
+  clearAuthCookie(req, res);
   return res.json({
     success: true,
     message: 'Logged out successfully.',
