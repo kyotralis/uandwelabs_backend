@@ -1,7 +1,8 @@
 import { Router } from 'express';
+import bcrypt from 'bcryptjs';
 import { OAuth2Client } from 'google-auth-library';
 import { UserModel } from '../models/userModel.js';
-import { generateToken, verifyToken } from '../middleware/auth.js';
+import { generateToken, verifyToken, setAuthCookie, clearAuthCookie } from '../middleware/auth.js';
 import { sendOtpEmail } from '../services/emailService.js';
 import { readQuery, writeQuery } from '../config/neo4j.js';
 
@@ -28,9 +29,11 @@ async function savePendingOtp(email, otp, profile, expiresAt) {
     const cypher = `
       MERGE (o:OtpVerification { email: $email })
       SET o.otp = $otp,
+          o.flow = $flow,
           o.name = $name,
           o.picture = $picture,
           o.googleId = $googleId,
+          o.passwordHash = $passwordHash,
           o.selectedProduct = $selectedProduct,
           o.expiresAt = $expiresAt,
           o.attempts = 0,
@@ -39,9 +42,11 @@ async function savePendingOtp(email, otp, profile, expiresAt) {
     await writeQuery(cypher, {
       email,
       otp,
+      flow: profile.flow || 'google',
       name: profile.name || '',
       picture: profile.picture || '',
       googleId: profile.googleId || '',
+      passwordHash: profile.passwordHash || '',
       selectedProduct: profile.selectedProduct || 'ananda',
       expiresAt: Number(expiresAt),
     });
@@ -59,9 +64,11 @@ async function getPendingOtp(email) {
       MATCH (o:OtpVerification { email: $email })
       RETURN o {
         .otp,
+        .flow,
         .name,
         .picture,
         .googleId,
+        .passwordHash,
         .selectedProduct,
         .expiresAt,
         .attempts
@@ -75,9 +82,11 @@ async function getPendingOtp(email) {
         otp: data.otp,
         profile: {
           email,
+          flow: data.flow || 'google',
           name: data.name,
           picture: data.picture,
           googleId: data.googleId,
+          passwordHash: data.passwordHash || '',
           selectedProduct: data.selectedProduct || 'ananda',
         },
         expiresAt: Number(data.expiresAt),
@@ -293,30 +302,66 @@ router.post('/verify-otp', async (req, res) => {
     await deletePendingOtp(normalizedEmail);
 
     const targetProduct = product || record.profile?.selectedProduct || 'ananda';
+    const flow = record.profile?.flow || 'google';
+    let user = null;
 
-    // Persist or link in Neo4j graph database with selected product
-    const user = await UserModel.findOrCreateGoogleUser({
-      email: record.profile.email,
-      name: record.profile.name,
-      avatar: record.profile.picture,
-      googleId: record.profile.googleId,
-      selectedProduct: targetProduct,
-    });
+    if (flow === 'register') {
+      const existing = await UserModel.findByEmail(normalizedEmail);
+      if (existing) {
+        return res.status(409).json({
+          success: false,
+          accountAlreadyExists: true,
+          message: 'An account with this email address already exists. Please sign in instead.',
+        });
+      }
+      user = await UserModel.create({
+        email: normalizedEmail,
+        passwordHash: record.profile.passwordHash,
+        name: record.profile.name || normalizedEmail.split('@')[0],
+        selectedProduct: targetProduct,
+      });
+    } else if (flow === 'login') {
+      const found = await UserModel.findByEmail(normalizedEmail);
+      if (!found) {
+        return res.status(404).json({ success: false, message: 'Account not found.' });
+      }
+      const updatedUser = await UserModel.recordLogin(found.id, targetProduct, 'password');
+      user = {
+        id: found.id,
+        email: found.email,
+        name: found.name,
+        role: found.role,
+        selectedProduct: targetProduct,
+        totalLogins: updatedUser?.totalLogins || found.totalLogins || 1,
+        commercialLogins: updatedUser?.commercialLogins || found.commercialLogins || 0,
+        residencyLogins: updatedUser?.residencyLogins || found.residencyLogins || 0,
+        daraLogins: updatedUser?.daraLogins || found.daraLogins || 0,
+        auraLogins: updatedUser?.auraLogins || found.auraLogins || 0,
+        createdAt: found.createdAt,
+      };
+    } else {
+      // Persist or link in Neo4j graph database with selected product
+      user = await UserModel.findOrCreateGoogleUser({
+        email: record.profile.email,
+        name: record.profile.name,
+        avatar: record.profile.picture,
+        googleId: record.profile.googleId,
+        selectedProduct: targetProduct,
+      });
+      await UserModel.recordLogin(user.id, targetProduct, 'google');
+    }
 
-    // Record login event and increment workspace stats
-    await UserModel.recordLogin(user.id, targetProduct, 'google');
-
-    // Generate authenticated JWT session token
+    // Generate authenticated JWT session token and set HttpOnly cookie
     const token = generateToken({
       id: user.id,
       email: user.email,
       role: user.role,
     });
+    setAuthCookie(req, res, token);
 
     return res.json({
       success: true,
       message: 'Email successfully verified.',
-      token,
       user,
     });
   } catch (error) {
@@ -414,39 +459,26 @@ router.post('/register', async (req, res) => {
     }
 
     const selectedProduct = product || 'ananda';
+    const normalizedEmail = email.trim().toLowerCase();
+    const userName = name || normalizedEmail.split('@')[0];
+    const passwordHash = await bcrypt.hash(password, 10);
 
-    // Create user in Neo4j with selected product
-    const newUser = await UserModel.create({
-      email,
-      password,
-      name: name || email.split('@')[0],
-      selectedProduct,
-    });
+    const otp = generateOtp();
+    const expiresAt = Date.now() + 5 * 60 * 1000;
+    await savePendingOtp(
+      normalizedEmail,
+      otp,
+      { flow: 'register', email: normalizedEmail, name: userName, passwordHash, selectedProduct },
+      expiresAt
+    );
 
-    // Generate JWT token
-    const token = generateToken({
-      id: newUser.id,
-      email: newUser.email,
-      role: newUser.role,
-    });
-
-    return res.status(201).json({
+    const delivery = await sendOtpEmail(normalizedEmail, otp, userName);
+    return res.json({
       success: true,
-      message: 'Account created successfully.',
-      token,
-      user: {
-        id: newUser.id,
-        email: newUser.email,
-        name: newUser.name,
-        role: newUser.role,
-        selectedProduct: newUser.selectedProduct || selectedProduct,
-        totalLogins: newUser.totalLogins || 1,
-        commercialLogins: newUser.commercialLogins || 0,
-        residencyLogins: newUser.residencyLogins || 0,
-        daraLogins: newUser.daraLogins || 0,
-        auraLogins: newUser.auraLogins || 0,
-        createdAt: newUser.createdAt,
-      },
+      requiresOtp: true,
+      email: normalizedEmail,
+      message: `Verification code sent to ${normalizedEmail}.`,
+      preview: delivery.preview,
     });
   } catch (error) {
     console.error('[Auth Register Error]:', error);
@@ -502,35 +534,26 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    // Update user's active product workspace and track login counts in Neo4j
+    // Verify password with bcrypt, then send 6-digit email OTP (2FA)
     const targetProduct = product || user.selectedProduct || 'ananda';
-    const updatedUser = await UserModel.recordLogin(user.id, targetProduct, 'password');
+    const normalizedEmail = user.email.trim().toLowerCase();
+    const otp = generateOtp();
+    const expiresAt = Date.now() + 5 * 60 * 1000;
 
-    // Generate JWT token
-    const token = generateToken({
-      id: user.id,
-      email: user.email,
-      role: user.role,
-    });
+    await savePendingOtp(
+      normalizedEmail,
+      otp,
+      { flow: 'login', email: normalizedEmail, name: user.name, selectedProduct: targetProduct },
+      expiresAt
+    );
 
+    const delivery = await sendOtpEmail(normalizedEmail, otp, user.name);
     return res.json({
       success: true,
-      message: 'Signed in successfully.',
-      token,
-      user: {
-        id: user.id,
-        email: user.email,
-        name: user.name,
-        role: user.role,
-        selectedProduct: targetProduct,
-        totalLogins: updatedUser?.totalLogins || user.totalLogins || 1,
-        commercialLogins: updatedUser?.commercialLogins || user.commercialLogins || 0,
-        residencyLogins: updatedUser?.residencyLogins || user.residencyLogins || 0,
-        daraLogins: updatedUser?.daraLogins || user.daraLogins || 0,
-        auraLogins: updatedUser?.auraLogins || user.auraLogins || 0,
-        lastLoginAt: updatedUser?.lastLoginAt || new Date().toISOString(),
-        createdAt: user.createdAt,
-      },
+      requiresOtp: true,
+      email: normalizedEmail,
+      message: `Verification code sent to ${normalizedEmail}.`,
+      preview: delivery.preview,
     });
   } catch (error) {
     console.error('[Auth Login Error]:', error);
@@ -543,24 +566,90 @@ router.post('/login', async (req, res) => {
 });
 
 /**
- * @route   GET /api/auth/workspace-stats
- * @desc    Get aggregated login counts per product/workspace
+ * @route   POST /api/auth/forgot-password
+ * @desc    Send 6-digit OTP to email for password reset
  * @access  Public
  */
-router.get('/workspace-stats', async (req, res) => {
+router.post('/forgot-password', async (req, res) => {
   try {
-    const stats = await UserModel.getWorkspaceStats();
+    const { email } = req.body;
+    if (!email) {
+      return res.status(400).json({ success: false, message: 'Please enter your email address.' });
+    }
+    const normalizedEmail = email.trim().toLowerCase();
+    const user = await UserModel.findByEmail(normalizedEmail);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        accountNotFound: true,
+        message: 'No account found with this email.',
+      });
+    }
+
+    const otp = generateOtp();
+    const expiresAt = Date.now() + 5 * 60 * 1000;
+    await savePendingOtp(
+      normalizedEmail,
+      otp,
+      { flow: 'reset', email: normalizedEmail, name: user.name, selectedProduct: user.selectedProduct || 'ananda' },
+      expiresAt
+    );
+
+    await sendOtpEmail(normalizedEmail, otp, user.name);
     return res.json({
       success: true,
-      stats,
+      email: normalizedEmail,
+      message: `Password reset code sent to ${normalizedEmail}.`,
     });
   } catch (error) {
-    console.error('[Auth workspace-stats Error]:', error);
-    return res.status(500).json({
-      success: false,
-      message: 'Failed to retrieve workspace statistics.',
-      error: error.message,
-    });
+    console.error('[Auth forgot-password Error]:', error);
+    return res.status(500).json({ success: false, message: 'Failed to send reset code.' });
+  }
+});
+
+/**
+ * @route   POST /api/auth/reset-password
+ * @desc    Verify OTP and update user's password in Neo4j
+ * @access  Public
+ */
+router.post('/reset-password', async (req, res) => {
+  try {
+    const { email, otp, newPassword } = req.body;
+    if (!email || !otp || !newPassword) {
+      return res.status(400).json({ success: false, message: 'Email, verification code, and new password are required.' });
+    }
+    if (String(newPassword).length < 6) {
+      return res.status(400).json({ success: false, message: 'New password must be at least 6 characters.' });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const record = await getPendingOtp(normalizedEmail);
+    if (!record || record.profile?.flow !== 'reset') {
+      return res.status(400).json({ success: false, message: 'Reset code expired or not found. Please request a new one.' });
+    }
+    if (record.expiresAt < Date.now()) {
+      await deletePendingOtp(normalizedEmail);
+      return res.status(400).json({ success: false, message: 'Reset code has expired. Please request a new one.' });
+    }
+    if (record.attempts >= 5) {
+      await deletePendingOtp(normalizedEmail);
+      return res.status(429).json({ success: false, message: 'Too many incorrect attempts. Please request a new code.' });
+    }
+    if (record.otp !== String(otp).trim()) {
+      await incrementOtpAttempts(normalizedEmail, record);
+      return res.status(400).json({ success: false, message: 'Invalid verification code.' });
+    }
+
+    await deletePendingOtp(normalizedEmail);
+    const updated = await UserModel.updatePassword(normalizedEmail, newPassword);
+    if (!updated) {
+      return res.status(404).json({ success: false, message: 'Account not found.' });
+    }
+
+    return res.json({ success: true, message: 'Password reset successfully. Please sign in with your new password.' });
+  } catch (error) {
+    console.error('[Auth reset-password Error]:', error);
+    return res.status(500).json({ success: false, message: 'Failed to reset password.' });
   }
 });
 
@@ -573,8 +662,10 @@ router.get('/me', verifyToken, async (req, res) => {
   try {
     const user = await UserModel.findById(req.user.id);
     if (!user) {
-      return res.status(404).json({
+      clearAuthCookie(req, res);
+      return res.json({
         success: false,
+        user: null,
         message: 'User profile not found.',
       });
     }
@@ -594,11 +685,38 @@ router.get('/me', verifyToken, async (req, res) => {
 });
 
 /**
+ * @route   POST /api/auth/switch-product
+ * @desc    Persist user's active product workspace in Neo4j
+ * @access  Private (JWT Required)
+ */
+router.post('/switch-product', verifyToken, async (req, res) => {
+  try {
+    const { product } = req.body;
+    if (!product) {
+      return res.status(400).json({ success: false, message: 'Product key is required.' });
+    }
+    const updatedUser = await UserModel.recordLogin(req.user.id, product, 'switch');
+    return res.json({
+      success: true,
+      user: updatedUser,
+    });
+  } catch (error) {
+    console.error('[Auth switch-product Error]:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to switch product.',
+      error: error.message,
+    });
+  }
+});
+
+/**
  * @route   POST /api/auth/logout
- * @desc    Logout user (cleans client state)
+ * @desc    Logout user (clears HttpOnly session cookie)
  * @access  Public
  */
 router.post('/logout', (req, res) => {
+  clearAuthCookie(req, res);
   return res.json({
     success: true,
     message: 'Logged out successfully.',

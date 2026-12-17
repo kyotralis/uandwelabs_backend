@@ -41,6 +41,9 @@ export const DEFAULT_CMS_DATA = {
       "contactEmail": "contact@uandwelabs.com",
       "contactPhone": "+91 80 4123 4567",
       "officeAddress": "Bengaluru Innovation Corridor, Karnataka, India"
+    },
+    "blogsHero": {
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1796203091/uandwelabs/cms/blogs_hero_1796203085963.webp"
     }
   },
   "home": {
@@ -79,8 +82,8 @@ export const DEFAULT_CMS_DATA = {
       {
         "id": "tomorrow-starts-today",
         "category": "Physical AI & Edge Vision",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014211/uandwelabs/cms/aura-hero-smart-city-right_1796014209658.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014211/uandwelabs/cms/aura-hero-smart-city-right_1796014209658.jpg",
         "alt": "Tomorrow Starts with What We Build Today - Aura Physical AI & Autonomous Edge Vision",
         "headline": "Tomorrow Starts with What We Build Today.",
         "tagline": "Products with a clear purpose",
@@ -290,6 +293,18 @@ export const DEFAULT_CMS_DATA = {
       "subtitle": "Healthcare",
       "description": "Smart assistive device for seniors—featuring a talking clock, reading magnifier, night torch, rise-to-wake display, and automatic fall emergency alerts.",
       "buttonText": "EXPLORE DARA"
+    },
+    "contactSection": {
+      "title": "Start a Conversation.",
+      "subtitle": "Have a question, enterprise partnership proposal, or research inquiry? Connect directly with our engineering office in Bengaluru.",
+      "nameLabel": "Your Name",
+      "namePlaceholder": "e.g. Aarav Nair",
+      "inputEmailLabel": "Your Email",
+      "emailPlaceholder": "you@organization.com",
+      "messageLabel": "How Can We Help?",
+      "messagePlaceholder": "Tell us briefly about your project, timeline, or question...",
+      "submitBtn": "Connect With Us",
+      "recipientEmail": "recruit@uandwelabs.com"
     }
   },
   "aura": {
@@ -388,8 +403,8 @@ export const DEFAULT_CMS_DATA = {
         "subtitle": "Deterministic 128-TOPS neural inferencing directly inside hardened optical sensor nodes. Sub-millisecond vehicle tracking across 6 expressway lanes with zero cloud egress.",
         "desc": "Deterministic 128-TOPS neural inferencing directly inside hardened optical sensor nodes. Sub-millisecond vehicle tracking across 6 expressway lanes with zero cloud egress.",
         "ctaText": "Request Pilot Demo",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg"
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796984149/uandwelabs/cms/aura-highway-lpr-bokeh_1796984146852.webp",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796984149/uandwelabs/cms/aura-highway-lpr-bokeh_1796984146852.webp"
       },
       {
         "id": "perimeter-mesh",
@@ -399,8 +414,8 @@ export const DEFAULT_CMS_DATA = {
         "subtitle": "Autonomous multi-node target handoff tracks human and vehicular vectors over 350 meters with zero blind spots, micro-lux night optics, and predictive intrusion alerts.",
         "desc": "Autonomous multi-node target handoff tracks human and vehicular vectors over 350 meters with zero blind spots, micro-lux night optics, and predictive intrusion alerts.",
         "ctaText": "Request Pilot Demo",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433127/uandwelabs/cms/hero_aura_highway_lpr_1795433125508.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433127/uandwelabs/cms/hero_aura_highway_lpr_1795433125508.jpg"
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796015119/uandwelabs/cms/aura-perimeter-corridor_1796015117510.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796015119/uandwelabs/cms/aura-perimeter-corridor_1796015117510.jpg"
       },
       {
         "id": "campus-checkpoint",
@@ -410,8 +425,8 @@ export const DEFAULT_CMS_DATA = {
         "subtitle": "Raw video never exits the camera node. FIPS 140-2 Level 3 armored cryptography and hardware root-of-trust ensure permanent physical security and absolute data sovereignty.",
         "desc": "Raw video never exits the camera node. FIPS 140-2 Level 3 armored cryptography and hardware root-of-trust ensure permanent physical security and absolute data sovereignty.",
         "ctaText": "Request Pilot Demo",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433119/uandwelabs/cms/aura_1_1795433117743.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433119/uandwelabs/cms/aura_1_1795433117743.jpg"
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772206/uandwelabs/cms/aura-metro-dusk-avenue_1795772203540.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772206/uandwelabs/cms/aura-metro-dusk-avenue_1795772203540.jpg"
       }
     ],
     "gallery": [
@@ -419,13 +434,13 @@ export const DEFAULT_CMS_DATA = {
         "id": "aura-gal-1",
         "title": "Multilane Highway LPR",
         "desc": "Real-time optical character and vehicle identification at speeds up to 180 km/h with sub-millisecond precision.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772209/uandwelabs/cms/aura-traffic-avenue-pole_1795772207274.jpg"
       },
       {
         "id": "aura-gal-2",
         "title": "350M Perimeter Mesh",
         "desc": "Multi-camera spatial target handoff detects and tracks perimeter vectors across 350 meters with zero blind spots.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433121/uandwelabs/cms/aura_sentinel_ladybug_1795433118929.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1796015455/uandwelabs/cms/aura-perimeter-350m-ringroad_1796015453516.jpg"
       }
     ],
     "architectureTitle": "The Architecture of Autonomous Edge Silicon",
@@ -540,38 +555,50 @@ export const DEFAULT_CMS_DATA = {
       {
         "id": "riverside_skyline",
         "category": "City-Scale Atmospheric Modeling",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433130/uandwelabs/cms/goldenHourRiverside_1795433128934.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433130/uandwelabs/cms/goldenHourRiverside_1795433128934.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505955/uandwelabs/cms/Golden_Hour_Skyline_by_the_Riverside_1795505954604.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505955/uandwelabs/cms/Golden_Hour_Skyline_by_the_Riverside_1795505954604.jpg",
         "headline": "Architecture Meets Physics.",
         "title": "Architecture Meets Physics.",
-        "subtitle": "Diurnal solar ray-casting and microclimate airflow simulation across glass-facade towers.",
-        "desc": "Diurnal solar ray-casting and microclimate airflow simulation across glass-facade towers.",
-        "ctaText": "Schedule Technical Review"
+        "subtitle": "Modeling golden-hour solar glare, thermal heat islands, and lakeside wind corridors across high-rise glass towers and wooded avenues.",
+        "desc": "Modeling golden-hour solar glare, thermal heat islands, and lakeside wind corridors across high-rise glass towers and wooded avenues.",
+        "ctaText": "SCHEDULE SIMULATION"
       },
       {
         "id": "courtyard_windflow",
         "category": "Passive Cross-Ventilation",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433132/uandwelabs/cms/goldenHourWindflow_1795433130713.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433132/uandwelabs/cms/goldenHourWindflow_1795433130713.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505959/uandwelabs/cms/Golden-Hour_Courtyard_Windflow_1795505958136.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505959/uandwelabs/cms/Golden-Hour_Courtyard_Windflow_1795505958136.jpg",
         "headline": "Built for the Breeze.",
         "title": "Built for the Breeze.",
-        "subtitle": "LBM aerodynamic wind solver and passive cross-ventilation across green courtyards.",
-        "desc": "LBM aerodynamic wind solver and passive cross-ventilation across green courtyards.",
-        "ctaText": "Schedule Technical Review"
+        "subtitle": "Simulating natural cross-ventilation, convective pressure drafts, and thermal comfort through tree-lined courtyards and shaded residential terraces.",
+        "desc": "Simulating natural cross-ventilation, convective pressure drafts, and thermal comfort through tree-lined courtyards and shaded residential terraces.",
+        "ctaText": "SCHEDULE SIMULATION"
       },
       {
         "id": "waterway_masterplan",
         "category": "Biophilic Hydrology",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433134/uandwelabs/cms/geminiEcoCourtyard_1795433132756.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433134/uandwelabs/cms/geminiEcoCourtyard_1795433132756.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505954/uandwelabs/cms/Gemini_Generated_Image_huaymkhuaymkhuay_1795505953438.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505954/uandwelabs/cms/Gemini_Generated_Image_huaymkhuaymkhuay_1795505953438.jpg",
         "headline": "Water Meets Architecture.",
         "title": "Water Meets Architecture.",
-        "subtitle": "2D shallow water differential hydrology and biophilic cooling for resilient masterplans.",
-        "desc": "2D shallow water differential hydrology and biophilic cooling for resilient masterplans.",
-        "ctaText": "Schedule Technical Review"
+        "subtitle": "Predicting stormwater runoff, waterfront microclimates, and cooling airflow across tiered garden rooftops and green residential waterways.",
+        "desc": "Predicting stormwater runoff, waterfront microclimates, and cooling airflow across tiered garden rooftops and green residential waterways.",
+        "ctaText": "SCHEDULE SIMULATION"
       }
     ],
     "coreTitle": "The Architecture of Innovation",
+    "duality": {
+      "residentialLabel": "Residential Living",
+      "commercialLabel": "Commercial Scale",
+      "resSolarImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505958/uandwelabs/cms/Golden_Hour_Urban_Shadow_Analysis_1795505957033.jpg",
+      "resEarthquakeImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1797247565/uandwelabs/cms/ananda_res_earthquake_1797247564328.webp",
+      "resWindImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505912/uandwelabs/cms/Aerial_Windflow_Over_Residential_Park_1795505909461.jpg",
+      "resFloodImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505968/uandwelabs/cms/Storm-Flooded_Residential_Neighborhood_1795505967704.jpg",
+      "commSolarImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505964/uandwelabs/cms/Modern_Campus_Plaza_with_Dramatic_Shadows_1795505963123.jpg",
+      "commEarthquakeImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1797247563/uandwelabs/cms/ananda_comm_earthquake_1797247561924.webp",
+      "commWindImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505913/uandwelabs/cms/Airflow_Streamlines_Across_a_Modern_Campus_1795505912741.jpg",
+      "commFloodImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505966/uandwelabs/cms/Rainy_Corporate_Plaza_Flood_Model_1795505965666.jpg"
+    },
     "features": [
       {
         "id": "ananda-feat-1",
@@ -634,49 +661,49 @@ export const DEFAULT_CMS_DATA = {
         "id": 1,
         "title": "Hydro-Morphology & Blue Corridors",
         "desc": "2D Saint-Venant shallow water simulation across urban massing and waterway detention basins.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433138/uandwelabs/cms/residential_breeze_1795433136193.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505965/uandwelabs/cms/Pastel_Isometric_City_with_Blue_Waterways_1795505964263.jpg"
       },
       {
         "id": 2,
         "title": "Aerodynamic Complex Envelope",
         "desc": "LBM aerodynamic streamlines and vortex wake modeling around high-rise tower geometries.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433139/uandwelabs/cms/ananda_indian_bangalore_ubcity_1795433137879.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505934/uandwelabs/cms/CFD_Streamlines_Around_Complex_Structure_1795505933664.jpg"
       },
       {
         "id": 3,
         "title": "Mesoscale Cityscape Streamlines",
         "desc": "Atmospheric boundary layer CFD flow vectors and convective thermal streamlines across metropolitan sectors.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433138/uandwelabs/cms/residential_breeze_1795433136193.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505948/uandwelabs/cms/Colorful_Streamlines_Over_a_Cityscape_1795505947447.jpg"
       },
       {
         "id": 4,
         "title": "Vortex Cross-Breeze Acceleration",
         "desc": "Corner vortex shedding and convective pressure differential corridors for natural passive ventilation.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433136/uandwelabs/cms/ananda_hero_exoskeleton_1795433134903.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505935/uandwelabs/cms/CFD_Streamlines_Through_Vortices_1795505934765.jpg"
       },
       {
         "id": 5,
         "title": "Building Blocks Micro-Airflow",
         "desc": "Pedestrian-level aerodynamic comfort and wake diversion across dense modular urban blocks.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433138/uandwelabs/cms/residential_breeze_1795433136193.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505933/uandwelabs/cms/CFD_Flow_Around_Building_Blocks_1795505932699.jpg"
       },
       {
         "id": 6,
         "title": "Grid Cavity Boundary Layer Flow",
         "desc": "High-resolution microclimate airflow streamlines and recirculating vortex simulation in urban cavities.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433139/uandwelabs/cms/ananda_indian_bangalore_ubcity_1795433137879.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505949/uandwelabs/cms/Crisp_CFD_Streamlines_in_a_Grid_Cavity_1795505948507.jpg"
       },
       {
         "id": 7,
         "title": "Structural Wireframe CFD Grid",
         "desc": "Sub-meter wind velocity vectors and turbulence kinetic energy solved through structural wireframe matrices.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433138/uandwelabs/cms/residential_breeze_1795433136193.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505937/uandwelabs/cms/CFD_Streamlines_Through_Wireframe_Grid__1__1795505936089.jpg"
       },
       {
         "id": 8,
         "title": "Metropolitan Massing Masterplan",
         "desc": "Multi-acre urban physics convergence, solar diurnal ray-casting, and environmental massing analysis.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433136/uandwelabs/cms/ananda_hero_exoskeleton_1795433134903.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505963/uandwelabs/cms/Isometric_Gray_City_Massing_Model_1795505962177.jpg"
       }
     ],
     "cta": {
@@ -1154,7 +1181,10 @@ export const DEFAULT_CMS_DATA = {
   "privacyPolicy": {
     "contact": {
     "contactEmail": "privacy@uandwelabs.com",
-    "label": "Direct Inquiry"
+    "label": "Direct Inquiry",
+    "officeHeading": "OFFICE OF DATA PROTECTION & SOVEREIGNTY",
+    "officeName": "UandWe Labs Engineering Campus",
+    "officeAddress": "Bengaluru, Karnataka 560001, India"
 },
   "hero": {
     "titleLine1": "Privacy Policy &",
@@ -1206,6 +1236,9 @@ export const DEFAULT_CMS_DATA = {
       "title": "5. Data Protection Officer & Inquiries",
       "content": "For formal privacy inquiries, cryptographic audits, or data deletion requests, contact our engineering desk at the Office of Data Protection & Sovereignty, Bengaluru, Karnataka, India.",
       "bulletPoints": "",
+      "officeHeading": "OFFICE OF DATA PROTECTION & SOVEREIGNTY",
+      "officeName": "UandWe Labs Engineering Campus",
+      "officeAddress": "Bengaluru, Karnataka 560001, India",
       "contactEmail": "privacy@uandwelabs.com"
     }
   ]

@@ -3,6 +3,10 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './routes/auth.js';
 import cmsRoutes from './routes/cms.js';
+import ttsRoutes from './routes/tts.js';
+import contactRoutes from './routes/contact.js';
+import analyticsRoutes from './routes/analytics.js';
+import adminAnalyticsRoutes from './routes/adminAnalytics.js';
 import { initNeo4j, closeNeo4j } from './config/neo4j.js';
 
 dotenv.config();
@@ -55,6 +59,7 @@ app.get('/', (req, res) => {
       health: '/api/health',
       cms: '/api/cms',
       auth: '/api/auth',
+      contact: '/api/contact',
     },
   });
 });
@@ -72,6 +77,10 @@ app.get('/api/health', (req, res) => {
 // Mount Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/cms', cmsRoutes);
+app.use('/api/tts', ttsRoutes);
+app.use('/api/contact', contactRoutes);
+app.use('/api/analytics', analyticsRoutes);
+app.use('/api/admin/analytics', adminAnalyticsRoutes);
 
 // 404 handler for unknown routes
 app.use((req, res) => {

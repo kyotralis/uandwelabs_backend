@@ -135,3 +135,92 @@ try {
 }
 }
 
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Send a direct homepage contact inquiry email to the UandWe Labs desk.
+ * @param {{ name: string, email: string, message: string, recipient?: string }} payload
+ */
+export async function sendContactInquiryEmail({ name, email, message, recipient }) {
+  const mailer = getTransporter();
+  if (!mailer) {
+    throw new Error('Email service is not configured. Check EMAIL_USER and EMAIL_PASS.');
+  }
+
+  const targetEmail = (recipient || process.env.CONTACT_RECIPIENT_EMAIL || 'recruit@uandwelabs.com').trim();
+  const cleanName = String(name || '').trim();
+  const cleanEmail = String(email || '').trim();
+  const cleanMessage = String(message || '').trim();
+
+  const safeName = escapeHtml(cleanName);
+  const safeEmail = escapeHtml(cleanEmail);
+  const safeMessageHtml = escapeHtml(cleanMessage).replace(/\r?\n/g, '<br />');
+
+  const emailSubject = `Website Inquiry from ${cleanName}`;
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>New Website Inquiry</title>
+    </head>
+    <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #1e293b;">
+      <div style="max-width: 560px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0;">
+        <div style="background-color: #0c1017; padding: 28px 32px;">
+          <div style="font-size: 18px; font-weight: 700; color: #ffffff; letter-spacing: 0.08em; text-transform: uppercase;">UANDWE <span style="color: #f97316;">LABS</span></div>
+          <div style="font-size: 12px; color: #94a3b8; margin-top: 6px; letter-spacing: 0.04em; text-transform: uppercase;">New Conversation Inquiry</div>
+        </div>
+        <div style="padding: 32px;">
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+            <tr>
+              <td style="padding: 8px 0; font-size: 12px; color: #64748b; text-transform: uppercase; width: 110px;">Name</td>
+              <td style="padding: 8px 0; font-size: 15px; font-weight: 600; color: #0f172a;">${safeName}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; font-size: 12px; color: #64748b; text-transform: uppercase;">Reply Email</td>
+              <td style="padding: 8px 0; font-size: 15px; color: #0f172a;"><a href="mailto:${safeEmail}" style="color: #0f172a;">${safeEmail}</a></td>
+            </tr>
+          </table>
+          <div style="font-size: 12px; color: #64748b; text-transform: uppercase; margin-bottom: 8px;">Message</div>
+          <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; font-size: 14px; line-height: 1.65; color: #1e293b;">
+            ${safeMessageHtml}
+          </div>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+
+  const textContent = `New Website Inquiry\n\nName: ${cleanName}\nReply Email: ${cleanEmail}\n\nMessage:\n${cleanMessage}`;
+
+  const fromSender =
+    process.env.EMAIL_FROM ||
+    `"UandWe Labs Website" <${process.env.EMAIL_USER}>`;
+
+  const info = await mailer.sendMail({
+    from: fromSender,
+    to: targetEmail,
+    replyTo: cleanEmail,
+    subject: emailSubject,
+    text: textContent,
+    html: htmlContent,
+  });
+
+  console.log(`[Email Service] Contact inquiry sent to ${targetEmail}. MessageId: ${info.messageId}`);
+
+  return {
+    delivered: true,
+    messageId: info.messageId,
+    recipient: targetEmail,
+  };
+}
+
+

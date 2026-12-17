@@ -1,7 +1,12 @@
 import express from 'express';
 import {
+  CMS_PAGE_KEYS,
+  isValidCmsPage,
   getCmsContent,
+  getCmsPage,
   updateCmsContent,
+  updateCmsPage,
+  getCmsHistory,
   resetCmsContent,
   saveMediaUpload,
 } from '../services/cmsService.js';
@@ -31,17 +36,19 @@ function requireAdminPasscode(req, res, next) {
 
 /**
  * @route   GET /api/cms
- * @desc    Fetch active CMS content for all pages
+ * @desc    Fetch active CMS content for all pages (plus per-page updatedAt metadata)
  * @access  Public (so visitors get the published site content)
  */
 router.get('/', async (req, res) => {
   try {
     const result = await getCmsContent();
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     res.json({
       success: true,
       data: result.data,
       source: result.source,
       updatedAt: result.updatedAt,
+      pageMeta: result.pageMeta || {},
     });
   } catch (error) {
     console.error('[CMS Route Error - GET]:', error);
@@ -54,8 +61,43 @@ router.get('/', async (req, res) => {
 });
 
 /**
+ * @route   GET /api/cms/history
+ * @desc    Fetch per-page CMS change audit logs (optional ?page=dara&limit=50)
+ * @access  Protected (Admin Passcode)
+ */
+router.get('/history', requireAdminPasscode, async (req, res) => {
+  try {
+    const { page, limit } = req.query;
+    if (page && !isValidCmsPage(page)) {
+      return res.status(400).json({
+        success: false,
+        message: `Invalid CMS page "${page}". Allowed pages: ${CMS_PAGE_KEYS.join(', ')}`,
+      });
+    }
+
+    const result = await getCmsHistory({
+      page: page || null,
+      limit: limit ? Number(limit) : 50,
+    });
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.json({
+      success: true,
+      source: result.source,
+      history: result.history,
+    });
+  } catch (error) {
+    console.error('[CMS Route Error - HISTORY]:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch CMS change history',
+      error: error.message,
+    });
+  }
+});
+
+/**
  * @route   PUT /api/cms
- * @desc    Save/publish updated CMS content across all pages
+ * @desc    Save/publish updated CMS content (diffed page-wise in Neo4j)
  * @access  Protected (Admin Passcode)
  */
 router.put('/', requireAdminPasscode, async (req, res) => {
@@ -74,6 +116,8 @@ router.put('/', requireAdminPasscode, async (req, res) => {
       message: 'CMS content saved and synchronized successfully',
       source: result.source,
       updatedAt: result.updatedAt,
+      updatedPages: result.updatedPages,
+      pageMeta: result.pageMeta || {},
       data: result.data,
     });
   } catch (error) {
@@ -99,6 +143,8 @@ router.post('/reset', requireAdminPasscode, async (req, res) => {
       message: 'CMS content restored to system factory defaults',
       source: result.source,
       updatedAt: result.updatedAt,
+      updatedPages: result.updatedPages,
+      pageMeta: result.pageMeta || {},
       data: result.data,
     });
   } catch (error) {
@@ -139,6 +185,85 @@ router.post('/upload', requireAdminPasscode, async (req, res) => {
     res.status(500).json({
       success: false,
       message: error.message || 'Failed to upload media asset',
+    });
+  }
+});
+
+/**
+ * @route   GET /api/cms/:page
+ * @desc    Fetch a single CMS page/section by key
+ * @access  Public
+ */
+router.get('/:page', async (req, res) => {
+  try {
+    const { page } = req.params;
+    if (!isValidCmsPage(page)) {
+      return res.status(404).json({
+        success: false,
+        message: `Unknown CMS page "${page}". Allowed pages: ${CMS_PAGE_KEYS.join(', ')}`,
+      });
+    }
+
+    const result = await getCmsPage(page);
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.json({
+      success: true,
+      page: result.page,
+      data: result.data,
+      source: result.source,
+      updatedAt: result.updatedAt,
+      updatedBy: result.updatedBy,
+    });
+  } catch (error) {
+    console.error('[CMS Route Error - GET :page]:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to retrieve CMS page',
+      error: error.message,
+    });
+  }
+});
+
+/**
+ * @route   PUT /api/cms/:page
+ * @desc    Update a single CMS page/section independently
+ * @access  Protected (Admin Passcode)
+ */
+router.put('/:page', requireAdminPasscode, async (req, res) => {
+  try {
+    const { page } = req.params;
+    if (!isValidCmsPage(page)) {
+      return res.status(404).json({
+        success: false,
+        message: `Unknown CMS page "${page}". Allowed pages: ${CMS_PAGE_KEYS.join(', ')}`,
+      });
+    }
+
+    const { data, updatedBy } = req.body;
+    if (data === undefined || data === null) {
+      return res.status(400).json({
+        success: false,
+        message: 'Missing "data" field in request body',
+      });
+    }
+
+    const result = await updateCmsPage(page, data, updatedBy || 'admin');
+    res.json({
+      success: true,
+      message: `CMS page "${page}" saved successfully`,
+      page: result.page,
+      changed: result.changed,
+      source: result.source,
+      updatedAt: result.updatedAt,
+      updatedBy: result.updatedBy,
+      data: result.data,
+    });
+  } catch (error) {
+    console.error('[CMS Route Error - PUT :page]:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to update CMS page',
+      error: error.message,
     });
   }
 });

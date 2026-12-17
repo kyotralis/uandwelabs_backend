@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'url';
-import { getSession, writeQuery, readQuery } from '../config/neo4j.js';
+import { writeQuery, readQuery } from '../config/neo4j.js';
 import { DEFAULT_CMS_DATA } from '../data/defaultCms.js';
 import { isCloudinaryConfigured, uploadToCloudinary } from '../config/cloudinary.js';
 
@@ -15,6 +16,91 @@ const CMS_JSON_PATH = path.join(DATA_DIR, 'cmsData.json');
 // Frontend and Admin public folder paths for uploaded media assets
 const FRONTEND_PUBLIC_DIR = path.resolve(__dirname, '../../../frontend/public');
 const ADMIN_PUBLIC_DIR = path.resolve(__dirname, '../../../admin/public');
+
+// Canonical list of CMS pages/sections stored as separate Neo4j CmsPage nodes
+export const CMS_PAGE_KEYS = Object.keys(DEFAULT_CMS_DATA);
+
+// Dedicated Neo4j label per page so each page's change logs stay completely separate
+export const PAGE_LOG_LABELS = {
+  settings: 'SettingsLog',
+  home: 'HomeLog',
+  aura: 'AuraLog',
+  ananda: 'AnandaLog',
+  dara: 'DaraLog',
+  blogs: 'BlogsLog',
+  careers: 'CareersLog',
+  about: 'AboutLog',
+  privacyPolicy: 'PrivacyPolicyLog',
+  termsOfService: 'TermsOfServiceLog',
+};
+
+function getPageLogLabel(page) {
+  const label = PAGE_LOG_LABELS[page];
+  if (!label) {
+    throw new Error(`No log label configured for CMS page "${page}"`);
+  }
+  return label;
+}
+
+/**
+ * Validate whether a string is a supported CMS page key
+ */
+export function isValidCmsPage(page) {
+  return typeof page === 'string' && CMS_PAGE_KEYS.includes(page);
+}
+
+/**
+ * Deterministic JSON serialization (sorted object keys) for accurate page diffing
+ */
+function canonicalize(value) {
+  if (Array.isArray(value)) {
+    return value.map(canonicalize);
+  }
+  if (value && typeof value === 'object') {
+    const sorted = {};
+    for (const key of Object.keys(value).sort()) {
+      const val = value[key];
+      if (val !== undefined) {
+        sorted[key] = canonicalize(val);
+      }
+    }
+    return sorted;
+  }
+  return value;
+}
+
+function stableStringify(value) {
+  return JSON.stringify(canonicalize(value));
+}
+
+/**
+ * Identify top-level keys inside a page that changed between two versions
+ */
+function getChangedFields(prevPage, nextPage) {
+  if (prevPage === undefined || prevPage === null) {
+    if (nextPage && typeof nextPage === 'object' && !Array.isArray(nextPage)) {
+      return Object.keys(nextPage);
+    }
+    return ['*'];
+  }
+  if (
+    typeof prevPage !== 'object' ||
+    typeof nextPage !== 'object' ||
+    Array.isArray(prevPage) ||
+    Array.isArray(nextPage)
+  ) {
+    return stableStringify(prevPage) === stableStringify(nextPage) ? [] : ['*'];
+  }
+
+  const allKeys = new Set([...Object.keys(prevPage), ...Object.keys(nextPage)]);
+  const changed = [];
+  for (const key of allKeys) {
+    if (stableStringify(prevPage[key]) !== stableStringify(nextPage[key])) {
+      changed.push(key);
+    }
+  }
+  return changed;
+}
 
 /**
  * Ensure data directory and fallback JSON file exist
@@ -131,19 +217,267 @@ function withTimeout(promise, ms = 8000) {
 }
 
 /**
- * Fetch current CMS content (Neo4j with File fallback)
+ * Read all CmsPage nodes from Neo4j
+ */
+async function readNeo4jPages() {
+  const records = await withTimeout(
+    readQuery(
+      `MATCH (p:CmsPage)
+       RETURN p.page AS page, p.payload AS payload, toString(p.updatedAt) AS updatedAt, p.updatedBy AS updatedBy`
+    ),
+    8000
+  );
+
+  const pages = {};
+  const pageMeta = {};
+  for (const rec of records || []) {
+    const page = rec.get('page');
+    const payloadStr = rec.get('payload');
+    if (!page || !payloadStr) continue;
+    try {
+      pages[page] = JSON.parse(payloadStr);
+      pageMeta[page] = {
+        updatedAt: rec.get('updatedAt') || null,
+        updatedBy: rec.get('updatedBy') || null,
+      };
+    } catch (parseErr) {
+      console.warn(`[CMS Service] Failed parsing CmsPage "${page}":`, parseErr.message);
+    }
+  }
+
+  return { pages, pageMeta };
+}
+
+/**
+ * Read legacy single-node CmsDocument (used only for automatic one-time migration)
+ */
+async function readLegacyNeo4jDocument() {
+  const records = await withTimeout(
+    readQuery(
+      `MATCH (c:CmsDocument { id: 'uandwe_cms_main' })
+       RETURN c.payload AS payload, toString(c.updatedAt) AS updatedAt, c.updatedBy AS updatedBy
+       LIMIT 1`
+    ),
+    8000
+  );
+
+  if (!records || records.length === 0) return null;
+  const payloadStr = records[0].get('payload');
+  if (!payloadStr) return null;
+
+  return {
+    data: JSON.parse(payloadStr),
+    updatedAt: records[0].get('updatedAt') || null,
+    updatedBy: records[0].get('updatedBy') || 'migration',
+  };
+}
+
+/**
+ * Persist changed CmsPage nodes and append per-page log nodes (e.g. AnandaLog, DaraLog) for real edits
+ */
+async function writeNeo4jPageUpdates(updates, updatedBy = 'admin', action = 'UPDATE') {
+  if (!updates || updates.length === 0) return {};
+
+  const formatted = updates.map((item) => ({
+    page: item.page,
+    payload: JSON.stringify(item.data),
+    changedFields: item.changedFields || ['*'],
+    logId: `cmslog_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
+  }));
+
+  let records = [];
+  if (action === 'MIGRATE') {
+    records = await withTimeout(
+      writeQuery(
+        `UNWIND $updates AS item
+         MERGE (p:CmsPage { page: item.page })
+         SET p.id = 'uandwe_cms_' + item.page,
+             p.payload = item.payload,
+             p.updatedAt = datetime(),
+             p.updatedBy = $updatedBy
+         RETURN p.page AS page, toString(p.updatedAt) AS updatedAt, p.updatedBy AS updatedBy`,
+        { updates: formatted, updatedBy }
+      ),
+      10000
+    );
+  } else {
+    const perPageResults = await withTimeout(
+      Promise.all(
+        formatted.map((item) => {
+          const logLabel = getPageLogLabel(item.page);
+          return writeQuery(
+            `MERGE (p:CmsPage { page: $page })
+             SET p.id = 'uandwe_cms_' + $page,
+                 p.payload = $payload,
+                 p.updatedAt = datetime(),
+                 p.updatedBy = $updatedBy
+             WITH p
+             CREATE (l:${logLabel} {
+               id: $logId,
+               page: $page,
+               action: $action,
+               changedFields: $changedFields,
+               updatedBy: $updatedBy,
+               updatedAt: datetime()
+             })
+             CREATE (l)-[:FOR_PAGE]->(p)
+             RETURN p.page AS page, toString(p.updatedAt) AS updatedAt, p.updatedBy AS updatedBy`,
+            {
+              page: item.page,
+              payload: item.payload,
+              logId: item.logId,
+              action,
+              changedFields: item.changedFields,
+              updatedBy,
+            }
+          );
+        })
+      ),
+      10000
+    );
+    records = perPageResults.flat();
+  }
+
+  const updatedMeta = {};
+  for (const rec of records || []) {
+    const page = rec.get('page');
+    updatedMeta[page] = {
+      updatedAt: rec.get('updatedAt') || new Date().toISOString(),
+      updatedBy: rec.get('updatedBy') || updatedBy,
+    };
+  }
+  return updatedMeta;
+}
+
+/**
+ * Compute latest updatedAt ISO string across pageMeta entries
+ */
+function getLatestTimestamp(pageMeta) {
+  let latest = null;
+  for (const meta of Object.values(pageMeta || {})) {
+    if (meta?.updatedAt && (!latest || meta.updatedAt > latest)) {
+      latest = meta.updatedAt;
+    }
+  }
+  return latest || new Date().toISOString();
+}
+
+/**
+ * Fetch current CMS content across all pages (Neo4j CmsPage nodes with automatic legacy migration & file fallback)
  */
 export async function getCmsContent() {
   ensureDataFile();
   const localData = readLocalCmsData();
 
-  // Try Neo4j first with an 8000ms timeout for cold starts
+  try {
+    const { pages, pageMeta } = await readNeo4jPages();
+    const existingKeys = Object.keys(pages);
+
+    if (existingKeys.length > 0) {
+      // Backfill any newly introduced page keys from legacy doc or local/default data
+      const missingKeys = CMS_PAGE_KEYS.filter((k) => !(k in pages));
+      if (missingKeys.length > 0) {
+        let legacyData = null;
+        try {
+          legacyData = (await readLegacyNeo4jDocument())?.data || null;
+        } catch {}
+
+        const backfillUpdates = [];
+        for (const key of missingKeys) {
+          const fallbackVal = legacyData?.[key] ?? localData?.[key] ?? DEFAULT_CMS_DATA[key];
+          pages[key] = fallbackVal;
+          backfillUpdates.push({
+            page: key,
+            data: fallbackVal,
+            changedFields: getChangedFields(null, fallbackVal),
+          });
+        }
+        try {
+          const addedMeta = await writeNeo4jPageUpdates(backfillUpdates, 'system_migration', 'MIGRATE');
+          Object.assign(pageMeta, addedMeta);
+        } catch (backfillErr) {
+          console.warn('[CMS Service] Could not backfill missing CmsPage nodes:', backfillErr.message);
+        }
+      }
+
+      const merged = sanitizeCmsData(deepMerge(DEFAULT_CMS_DATA, pages));
+      if (!merged.privacyPolicy && localData?.privacyPolicy) {
+        merged.privacyPolicy = localData.privacyPolicy;
+      }
+      if (!merged.termsOfService && localData?.termsOfService) {
+        merged.termsOfService = localData.termsOfService;
+      }
+
+      writeLocalCmsData(merged);
+      return {
+        data: merged,
+        source: 'neo4j',
+        updatedAt: getLatestTimestamp(pageMeta),
+        pageMeta,
+      };
+    }
+
+    // No CmsPage nodes exist yet -> migrate once from legacy CmsDocument or local cache
+    const legacy = await readLegacyNeo4jDocument();
+    const baseData = legacy?.data
+      ? sanitizeCmsData(deepMerge(DEFAULT_CMS_DATA, legacy.data))
+      : localData;
+
+    if (!baseData.privacyPolicy && localData?.privacyPolicy) {
+      baseData.privacyPolicy = localData.privacyPolicy;
+    }
+    if (!baseData.termsOfService && localData?.termsOfService) {
+      baseData.termsOfService = localData.termsOfService;
+    }
+
+    const migrationUpdates = CMS_PAGE_KEYS.map((page) => ({
+      page,
+      data: baseData[page],
+      changedFields: getChangedFields(null, baseData[page]),
+    }));
+
+    const migratedMeta = await writeNeo4jPageUpdates(
+      migrationUpdates,
+      legacy?.updatedBy || 'system_migration',
+      'MIGRATE'
+    );
+
+    writeLocalCmsData(baseData);
+    return {
+      data: baseData,
+      source: 'neo4j',
+      updatedAt: getLatestTimestamp(migratedMeta),
+      pageMeta: migratedMeta,
+    };
+  } catch (neoErr) {
+    console.warn('[CMS Service] Neo4j read unavailable, using local file cache:', neoErr.message);
+  }
+
+  return {
+    data: localData,
+    source: 'local_file',
+    updatedAt: new Date().toISOString(),
+    pageMeta: {},
+  };
+}
+
+/**
+ * Fetch a single CMS page/section by key
+ */
+export async function getCmsPage(page) {
+  if (!isValidCmsPage(page)) {
+    throw new Error(`Invalid CMS page "${page}". Expected one of: ${CMS_PAGE_KEYS.join(', ')}`);
+  }
+
+  const localData = readLocalCmsData();
+
   try {
     const records = await withTimeout(
       readQuery(
-        `MATCH (c:CmsDocument { id: 'uandwe_cms_main' })
-         RETURN c.payload AS payload, toString(c.updatedAt) AS updatedAt
-         LIMIT 1`
+        `MATCH (p:CmsPage { page: $page })
+         RETURN p.payload AS payload, toString(p.updatedAt) AS updatedAt, p.updatedBy AS updatedBy
+         LIMIT 1`,
+        { page }
       ),
       8000
     );
@@ -152,66 +486,124 @@ export async function getCmsContent() {
       const payloadStr = records[0].get('payload');
       if (payloadStr) {
         const parsed = JSON.parse(payloadStr);
-        const merged = sanitizeCmsData(deepMerge(DEFAULT_CMS_DATA, parsed));
-        // Preserve local sections if Neo4j record is missing them
-        if (!merged.privacyPolicy && localData?.privacyPolicy) {
-          merged.privacyPolicy = localData.privacyPolicy;
-        }
-        if (!merged.termsOfService && localData?.termsOfService) {
-          merged.termsOfService = localData.termsOfService;
-        }
-        // Sync local file with updated record
-        writeLocalCmsData(merged);
+        const sanitized = sanitizeCmsData(
+          deepMerge({ [page]: DEFAULT_CMS_DATA[page] }, { [page]: parsed })
+        );
         return {
-          data: merged,
+          page,
+          data: sanitized[page],
           source: 'neo4j',
           updatedAt: records[0].get('updatedAt') || new Date().toISOString(),
+          updatedBy: records[0].get('updatedBy') || null,
         };
       }
     }
+
+    // Trigger full read/migration if CmsPage nodes have not been created yet
+    const full = await getCmsContent();
+    return {
+      page,
+      data: full.data[page],
+      source: full.source,
+      updatedAt: full.pageMeta?.[page]?.updatedAt || full.updatedAt,
+      updatedBy: full.pageMeta?.[page]?.updatedBy || null,
+    };
   } catch (neoErr) {
-    console.warn('[CMS Service] Neo4j read unavailable, using local file cache:', neoErr.message);
+    console.warn(`[CMS Service] Neo4j single-page read unavailable for "${page}":`, neoErr.message);
   }
 
-  // Fallback to local JSON file
   return {
-    data: localData,
+    page,
+    data: localData[page],
     source: 'local_file',
     updatedAt: new Date().toISOString(),
+    updatedBy: null,
   };
 }
 
 /**
- * Persist updated CMS content (Dual-write: Neo4j + Local File)
+ * Ensure Neo4j has CmsPage nodes initialized from legacy CmsDocument or local cache
  */
-export async function updateCmsContent(nextData, updatedBy = 'admin') {
+async function ensureNeo4jBaseline(previousLocalData) {
+  const { pages, pageMeta } = await readNeo4jPages();
+  if (Object.keys(pages).length > 0) {
+    return { existingPages: pages, existingMeta: pageMeta, wasInitialSeed: false };
+  }
+
+  const legacy = await readLegacyNeo4jDocument().catch(() => null);
+  const baselinePages = legacy?.data
+    ? sanitizeCmsData(deepMerge(DEFAULT_CMS_DATA, legacy.data))
+    : previousLocalData;
+
+  const seedItems = CMS_PAGE_KEYS.map((key) => ({
+    page: key,
+    data: baselinePages[key] ?? DEFAULT_CMS_DATA[key],
+    changedFields: getChangedFields(null, baselinePages[key] ?? DEFAULT_CMS_DATA[key]),
+  }));
+
+  const seededMeta = await writeNeo4jPageUpdates(
+    seedItems,
+    legacy?.updatedBy || 'system_migration',
+    'MIGRATE'
+  );
+
+  return {
+    existingPages: baselinePages,
+    existingMeta: seededMeta,
+    wasInitialSeed: true,
+  };
+}
+
+/**
+ * Persist updated CMS content (Dual-write: Local File + Page-wise Neo4j diffed writes)
+ */
+export async function updateCmsContent(nextData, updatedBy = 'admin', options = {}) {
   if (!nextData || typeof nextData !== 'object') {
     throw new Error('Invalid CMS content payload');
   }
 
+  const previousLocalData = readLocalCmsData();
   const merged = sanitizeCmsData(deepMerge(DEFAULT_CMS_DATA, nextData));
-  const payloadStr = JSON.stringify(merged);
   const now = new Date().toISOString();
 
   // 1. Immediately write to local file for zero-loss reliability
   writeLocalCmsData(merged);
 
-  // 2. Dual-write to Neo4j with timeout
+  // 2. Diff against current Neo4j page nodes and update ONLY pages that actually changed
   let neo4jSaved = false;
+  let updatedPages = [];
+  let pageMeta = {};
+
   try {
-    await withTimeout(
-      writeQuery(
-        `MERGE (c:CmsDocument { id: 'uandwe_cms_main' })
-         SET c.payload = $payload,
-             c.updatedAt = datetime(),
-             c.updatedBy = $updatedBy
-         RETURN c.id AS id`,
-        { payload: payloadStr, updatedBy }
-      ),
-      10000
-    );
+    const { existingPages, existingMeta, wasInitialSeed } = await ensureNeo4jBaseline(previousLocalData);
+    pageMeta = { ...existingMeta };
+
+    const pageUpdates = [];
+    for (const page of CMS_PAGE_KEYS) {
+      const prevVal = existingPages[page];
+      const nextVal = merged[page];
+      const nodeMissing = !(page in existingPages) && !wasInitialSeed;
+
+      if (nodeMissing || stableStringify(prevVal) !== stableStringify(nextVal)) {
+        pageUpdates.push({
+          page,
+          data: nextVal,
+          changedFields: getChangedFields(prevVal, nextVal),
+        });
+      }
+    }
+
+    if (pageUpdates.length > 0) {
+      const writtenMeta = await writeNeo4jPageUpdates(
+        pageUpdates,
+        updatedBy,
+        options.action || 'UPDATE'
+      );
+      Object.assign(pageMeta, writtenMeta);
+      updatedPages = pageUpdates.map((u) => u.page);
+    }
+
     neo4jSaved = true;
-    console.log('[CMS Service] Successfully synchronized CMS data to Neo4j');
   } catch (neoErr) {
     console.warn('[CMS Service] Neo4j write failed or timed out (saved to local file):', neoErr.message);
   }
@@ -219,16 +611,136 @@ export async function updateCmsContent(nextData, updatedBy = 'admin') {
   return {
     success: true,
     source: neo4jSaved ? 'neo4j' : 'local_file',
-    updatedAt: now,
+    updatedAt: neo4jSaved ? getLatestTimestamp(pageMeta) : now,
+    updatedPages,
+    pageMeta,
     data: merged,
   };
+}
+
+/**
+ * Update a single CMS page/section independently
+ */
+export async function updateCmsPage(page, pageData, updatedBy = 'admin') {
+  if (!isValidCmsPage(page)) {
+    throw new Error(`Invalid CMS page "${page}". Expected one of: ${CMS_PAGE_KEYS.join(', ')}`);
+  }
+  if (pageData === undefined || pageData === null || typeof pageData !== 'object') {
+    throw new Error(`Invalid payload for CMS page "${page}"`);
+  }
+
+  const previousLocalData = readLocalCmsData();
+  const mergedPageWrapper = sanitizeCmsData(
+    deepMerge({ [page]: DEFAULT_CMS_DATA[page] }, { [page]: pageData })
+  );
+  const nextPageVal = mergedPageWrapper[page];
+
+  // Update local JSON cache for this page
+  const nextFullLocal = { ...previousLocalData, [page]: nextPageVal };
+  writeLocalCmsData(nextFullLocal);
+
+  let neo4jSaved = false;
+  let changed = false;
+  let updatedAt = new Date().toISOString();
+  let finalUpdatedBy = updatedBy;
+
+  try {
+    const { existingPages, existingMeta } = await ensureNeo4jBaseline(previousLocalData);
+    const prevVal = existingPages[page];
+
+    if (!(page in existingPages) || stableStringify(prevVal) !== stableStringify(nextPageVal)) {
+      const writtenMeta = await writeNeo4jPageUpdates(
+        [
+          {
+            page,
+            data: nextPageVal,
+            changedFields: getChangedFields(prevVal, nextPageVal),
+          },
+        ],
+        updatedBy,
+        'UPDATE'
+      );
+      changed = true;
+      updatedAt = writtenMeta[page]?.updatedAt || updatedAt;
+      finalUpdatedBy = writtenMeta[page]?.updatedBy || updatedBy;
+    } else if (existingMeta[page]) {
+      updatedAt = existingMeta[page].updatedAt || updatedAt;
+      finalUpdatedBy = existingMeta[page].updatedBy || updatedBy;
+    }
+
+    neo4jSaved = true;
+  } catch (neoErr) {
+    console.warn(`[CMS Service] Neo4j single-page write failed for "${page}":`, neoErr.message);
+  }
+
+  return {
+    success: true,
+    page,
+    changed,
+    source: neo4jSaved ? 'neo4j' : 'local_file',
+    updatedAt,
+    updatedBy: finalUpdatedBy,
+    data: nextPageVal,
+  };
+}
+
+/**
+ * Fetch CMS audit history logs (all pages or filtered by page)
+ */
+export async function getCmsHistory({ page = null, limit = 50 } = {}) {
+  if (page && !isValidCmsPage(page)) {
+    throw new Error(`Invalid CMS page "${page}". Expected one of: ${CMS_PAGE_KEYS.join(', ')}`);
+  }
+
+  const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 200);
+
+  try {
+    const records = await withTimeout(
+      readQuery(
+        `MATCH (l)-[:FOR_PAGE]->(p:CmsPage)
+         WHERE $page IS NULL OR p.page = $page
+         RETURN l.id AS id,
+                COALESCE(l.page, p.page) AS page,
+                l.action AS action,
+                l.changedFields AS changedFields,
+                l.updatedBy AS updatedBy,
+                toString(l.updatedAt) AS updatedAt
+         ORDER BY l.updatedAt DESC
+         LIMIT toInteger($limit)`,
+        { page: page || null, limit: safeLimit }
+      ),
+      8000
+    );
+
+    const history = (records || []).map((rec) => ({
+      id: rec.get('id'),
+      page: rec.get('page'),
+      action: rec.get('action'),
+      changedFields: rec.get('changedFields') || [],
+      updatedBy: rec.get('updatedBy'),
+      updatedAt: rec.get('updatedAt'),
+    }));
+
+    return {
+      success: true,
+      source: 'neo4j',
+      history,
+    };
+  } catch (neoErr) {
+    console.warn('[CMS Service] Could not fetch CMS change history:', neoErr.message);
+    return {
+      success: false,
+      source: 'local_file',
+      history: [],
+    };
+  }
 }
 
 /**
  * Reset CMS content back to Default System Seed
  */
 export async function resetCmsContent(updatedBy = 'admin') {
-  return await updateCmsContent(DEFAULT_CMS_DATA, updatedBy);
+  return await updateCmsContent(DEFAULT_CMS_DATA, updatedBy, { action: 'RESET' });
 }
 
 /**

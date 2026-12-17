@@ -1,6 +1,6 @@
 {
   "settings": {
-    "companyName": "UANDWE Labs",
+    "companyName": "UANDWE LABS",
     "contactEmail": "contact@uandwelabs.com",
     "contactPhone": "+91 80 4123 4567",
     "officeAddress": "Bengaluru Innovation Corridor, Karnataka, India",
@@ -10,13 +10,13 @@
       "twitter": "https://x.com/uandwelabs"
     },
     "footerTagline": "We bridge generative intelligence, environmental physics, and precision engineering to design sustainable, future-ready realities.",
-    "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433842/uandwelabs/cms/uandwe_logo_1795433840415.png",
+    "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png",
     "header": {
-      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433842/uandwelabs/cms/uandwe_logo_1795433840415.png",
-      "companyName": "UANDWE Labs",
+      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png",
+      "companyName": "UANDWE LABS",
       "regionText": "India",
       "signInText": "Sign In",
-      "navProducts": "Products",
+      "navProducts": "products",
       "navBlogs": "Blogs",
       "navAbout": "About Us",
       "navCareers": "Careers"
@@ -28,8 +28,8 @@
       "buttonText": "Explore Open Careers"
     },
     "footer": {
-      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433842/uandwelabs/cms/uandwe_logo_1795433840415.png",
-      "companyName": "UANDWE Labs",
+      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png",
+      "companyName": "UANDWE LABS",
       "footerTagline": "We bridge generative intelligence, environmental physics, and precision engineering to design sustainable, future-ready realities.",
       "copyrightText": "© 2026 uandwelabs. All rights reserved.",
       "twitter": "https://x.com/uandwelabs",
@@ -38,11 +38,15 @@
       "contactEmail": "contact@uandwelabs.com",
       "contactPhone": "+91 80 4123 4567",
       "officeAddress": "Bengaluru Innovation Corridor, Karnataka, India"
-    }
+    },
+    "blogsHero": {
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1796203091/uandwelabs/cms/blogs_hero_1796203085963.webp"
+    },
+    "copyrightText": "© 2026 uandwelabs. All rights reserved."
   },
   "home": {
     "hero": {
-      "headline": "Ideas Deserve to Become Rea",
+      "headline": "Ideas Deserve to Become Real.",
       "tagline": "Turn ambitious thinking into tangible products",
       "subtitle": "Turn ambitious thinking into tangible products through purposeful design and advanced engineering.",
       "ctaText": "DISCOVER OUR MISSION",
@@ -59,7 +63,8 @@
         "tagline": "Precision and intelligent systems",
         "subtitle": "Behind every remarkable building lies a world of precision urban physics, microclimate aerodynamics, and environmental engineering that makes it work.",
         "targetId": "introduction",
-        "ctaText": "EXPLORE ANANDA"
+        "ctaText": "EXPLORE ANANDA",
+        "title": "More Than Meets the Eye."
       },
       {
         "id": "ideas-become-real",
@@ -76,8 +81,8 @@
       {
         "id": "tomorrow-starts-today",
         "category": "Physical AI & Edge Vision",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014211/uandwelabs/cms/aura-hero-smart-city-right_1796014209658.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014211/uandwelabs/cms/aura-hero-smart-city-right_1796014209658.jpg",
         "alt": "Tomorrow Starts with What We Build Today - Aura Physical AI & Autonomous Edge Vision",
         "headline": "Tomorrow Starts with What We Build Today.",
         "tagline": "Products with a clear purpose",
@@ -88,9 +93,9 @@
     ],
     "beliefs": {
       "badge": "OUR PHILOSOPHY",
-      "title": "What We Believe In",
+      "title": "What We Believe IN",
       "title1": "What We",
-      "title2": "Believe In",
+      "title2": "Believe IN",
       "subtitle": "Core Engineering Principles",
       "intro": "Great products begin with clear thinking, purposeful design, and an uncompromising commitment to getting the details right. At UANDWE Labs, we build technology that endures.",
       "items": [
@@ -277,7 +282,7 @@
       }
     ],
     "geoSpatial": {
-      "title": "Anand",
+      "title": "Ananda",
       "subtitle": "Geo Spatial",
       "description": "Planetary-scale solar ray-casting, aerodynamic CFD, and hydrological simulation modules calibrated for towers, campuses, and urban environments.",
       "buttonText": "EXPLORE ANANDA"
@@ -287,6 +292,18 @@
       "subtitle": "Healthcare",
       "description": "Smart assistive device for seniors—featuring a talking clock, reading magnifier, night torch, rise-to-wake display, and automatic fall emergency alerts.",
       "buttonText": "EXPLORE DARA"
+    },
+    "contactSection": {
+      "title": "Start a Conversation.",
+      "subtitle": "Have a question, enterprise partnership proposal, or research inquiry? Connect directly with our engineering office in Bengaluru.",
+      "nameLabel": "Your Name",
+      "namePlaceholder": "e.g. Aarav Nair",
+      "inputEmailLabel": "Your Email",
+      "emailPlaceholder": "you@organization.com",
+      "messageLabel": "How Can We Help?",
+      "messagePlaceholder": "Tell us briefly about your project, timeline, or question...",
+      "submitBtn": "Connect With Us",
+      "recipientEmail": "recruit@uandwelabs.com"
     },
     "board": {
       "title": "Aura",
@@ -317,7 +334,8 @@
     "boardSlides": [
       {
         "id": "aura-lpr",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772172/uandwelabs/cms/aura-expressway-lpr_1795772170091.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772172/uandwelabs/cms/aura-expressway-lpr_1795772170091.jpg",
         "alt": "AURA LPR - AI-powered license plate recognition and vehicle identification",
         "title": "AURA LPR",
         "subtitle": "AI-powered license plate recognition and vehicle identification",
@@ -338,7 +356,8 @@
       },
       {
         "id": "aura-vision",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433119/uandwelabs/cms/aura_1_1795433117743.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772189/uandwelabs/cms/aura-metro-boulevard_1795772173632.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772189/uandwelabs/cms/aura-metro-boulevard_1795772173632.jpg",
         "alt": "AURA VISION - Intelligent cameras with real-time AI detection",
         "title": "AURA VISION",
         "subtitle": "Intelligent cameras with real-time AI detection",
@@ -349,32 +368,33 @@
           },
           {
             "label": "Optical Sensor",
-            "value": "4K Multi-Spectral"
+            "value": "4K Sony Starvis"
           },
           {
-            "label": "Detection",
-            "value": "Real-Time Edge AI"
+            "label": "Target Tracking",
+            "value": "350m Continuous"
           }
         ]
       },
       {
         "id": "aura-sentinel",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433121/uandwelabs/cms/aura_sentinel_ladybug_1795433118929.jpg",
-        "alt": "AURA SENTINEL - Multi-camera security and suspicious vehicle monitoring",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014734/uandwelabs/cms/aura-sentinel-mountain_1796014732667.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014734/uandwelabs/cms/aura-sentinel-mountain_1796014732667.jpg",
+        "alt": "AURA SENTINEL - Autonomous edge node for perimeter defense",
         "title": "AURA SENTINEL",
-        "subtitle": "Multi-camera security and suspicious vehicle monitoring",
+        "subtitle": "Autonomous edge node for high-speed perimeter defense",
         "meta": [
           {
-            "label": "Monitoring",
-            "value": "Multi-Camera Mesh"
+            "label": "Form Factor",
+            "value": "Biomimetic Node"
           },
           {
-            "label": "Suspicious Tracking",
-            "value": "Vehicle & Threat Alerts"
+            "label": "Ingress Rating",
+            "value": "IP68 Weatherproof"
           },
           {
-            "label": "Perimeter Range",
-            "value": "350m Zero-Drift"
+            "label": "Architecture",
+            "value": "Air-Gapped Edge"
           }
         ]
       }
@@ -383,46 +403,49 @@
       {
         "id": "highway-lpr",
         "category": "Autonomous Highway Edge Vision",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
-        "alt": "Aura LPR - Multilane Expressway Vehicle Perception & License Plate Recognition",
-        "headline": "Physical AI. Silicon at the Edge.",
+        "headline": "Physical AI. Silicon at the Edge",
+        "title": "Physical AI. Silicon at the Edge",
         "subtitle": "Deterministic 128-TOPS neural inferencing directly inside hardened optical sensor nodes. Sub-millisecond vehicle tracking across 6 expressway lanes with zero cloud egress.",
-        "ctaText": "Request Pilot Demo"
+        "desc": "Deterministic 128-TOPS neural inferencing directly inside hardened optical sensor nodes. Sub-millisecond vehicle tracking across 6 expressway lanes with zero cloud egress.",
+        "ctaText": "Request Pilot Demo",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796984149/uandwelabs/cms/aura-highway-lpr-bokeh_1796984146852.webp",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796984149/uandwelabs/cms/aura-highway-lpr-bokeh_1796984146852.webp"
       },
       {
         "id": "perimeter-mesh",
         "category": "Critical Infrastructure Defense",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433121/uandwelabs/cms/aura_sentinel_ladybug_1795433118929.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433121/uandwelabs/cms/aura_sentinel_ladybug_1795433118929.jpg",
-        "alt": "Aura Sentinel - 350M Coordinated Perimeter Mesh & Threat Tracking",
         "headline": "Coordinated Perimeter Mesh.",
+        "title": "Coordinated Perimeter Mesh.",
         "subtitle": "Autonomous multi-node target handoff tracks human and vehicular vectors over 350 meters with zero blind spots, micro-lux night optics, and predictive intrusion alerts.",
-        "ctaText": "Request Pilot Demo"
+        "desc": "Autonomous multi-node target handoff tracks human and vehicular vectors over 350 meters with zero blind spots, micro-lux night optics, and predictive intrusion alerts.",
+        "ctaText": "Request Pilot Demo",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796015119/uandwelabs/cms/aura-perimeter-corridor_1796015117510.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796015119/uandwelabs/cms/aura-perimeter-corridor_1796015117510.jpg"
       },
       {
         "id": "campus-checkpoint",
         "category": "Mission-Critical Access Intelligence",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433123/uandwelabs/cms/aura_vision_ladybug_1795433121288.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433123/uandwelabs/cms/aura_vision_ladybug_1795433121288.jpg",
-        "alt": "Aura Biomimetic Node - Ladybug-Inspired Autonomous Edge Vision Sensor",
         "headline": "Air-Gapped Autonomous Vision.",
+        "title": "Air-Gapped Autonomous Vision.",
         "subtitle": "Raw video never exits the camera node. FIPS 140-2 Level 3 armored cryptography and hardware root-of-trust ensure permanent physical security and absolute data sovereignty.",
-        "ctaText": "Request Pilot Demo"
+        "desc": "Raw video never exits the camera node. FIPS 140-2 Level 3 armored cryptography and hardware root-of-trust ensure permanent physical security and absolute data sovereignty.",
+        "ctaText": "Request Pilot Demo",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772206/uandwelabs/cms/aura-metro-dusk-avenue_1795772203540.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772206/uandwelabs/cms/aura-metro-dusk-avenue_1795772203540.jpg"
       }
     ],
     "gallery": [
       {
-        "id": "gal-1",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
+        "id": "aura-gal-1",
         "title": "Multilane Highway LPR",
-        "desc": "Real-time optical character and vehicle identification at speeds up to 180 km/h with sub-millisecond precision."
+        "desc": "Real-time optical character and vehicle identification at speeds up to 180 km/h with sub-millisecond precision.",
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772209/uandwelabs/cms/aura-traffic-avenue-pole_1795772207274.jpg"
       },
       {
-        "id": "gal-2",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433121/uandwelabs/cms/aura_sentinel_ladybug_1795433118929.jpg",
+        "id": "aura-gal-2",
         "title": "350M Perimeter Mesh",
-        "desc": "Multi-camera spatial target handoff detects and tracks perimeter vectors across 350 meters with zero blind spots."
+        "desc": "Multi-camera spatial target handoff detects and tracks perimeter vectors across 350 meters with zero blind spots.",
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1796015455/uandwelabs/cms/aura-perimeter-350m-ringroad_1796015453516.jpg"
       }
     ],
     "architectureTitle": "The Architecture of Autonomous Edge Silicon",
@@ -491,7 +514,7 @@
     "security": {
       "headingLine1": "Zero Cloud Reliance.",
       "headingLine2": "Absolute Sovereignty.",
-      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433127/uandwelabs/cms/hero_aura_highway_lpr_1795433125508.jpg",
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014211/uandwelabs/cms/aura-hero-smart-city-right_1796014209658.jpg",
       "cards": [
         {
           "id": "security-1",
@@ -514,13 +537,45 @@
       "line1": "Built for Reliability.",
       "line2": "Engineered for the Edge.",
       "description": "Critical physical infrastructure demands instant, deterministic perception. Aura executes deep intelligence directly where action happens — completely autonomous, completely private.",
-      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433125/uandwelabs/cms/aura_biomimetic_node_1795433123452.jpg"
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772172/uandwelabs/cms/aura-expressway-lpr_1795772170091.jpg"
     },
     "cta": {
       "title": "Deploy Edge Silicon on Your Perimeter",
       "subtitle": "Reserve an evaluation kit or schedule a technical architecture review with our hardware engineers in Bengaluru.",
       "buttonText": "Request Technical Pilot"
-    }
+    },
+    "capabilities": [
+      {
+        "id": "aura-feat-1",
+        "title": "High-Speed LPR & Vehicle Analytics",
+        "desc": "Identifies license plates, vehicle classifications, and velocities across multiple highway lanes in under 0.8 milliseconds with 99.8% precision."
+      },
+      {
+        "id": "aura-feat-2",
+        "title": "128-TOPS On-Chip NPU Core",
+        "desc": "Executes INT8 quantized deep neural inferencing directly in hardware cache. Raw video frames never leave the sensor node, eliminating cloud roundtrips."
+      },
+      {
+        "id": "aura-feat-3",
+        "title": "350M Coordinated Perimeter Mesh",
+        "desc": "Autonomous multi-node target handoff tracks human and vehicular vectors over 350 meters with zero blind spots and predictive intrusion alerting."
+      },
+      {
+        "id": "aura-feat-4",
+        "title": "Sub-Millisecond Actuation Relay",
+        "desc": "Direct dry-contact relays trigger barrier gates, optical strobes, and perimeter interlocks in under 1.2 milliseconds — faster than human nerve reaction."
+      },
+      {
+        "id": "aura-feat-5",
+        "title": "FIPS 140-2 Level 3 Armored Cryptography",
+        "desc": "Hardware root-of-trust, cryptographic secure boot, and anti-tamper zeroization circuitry protect critical defense credentials and classified metadata."
+      },
+      {
+        "id": "aura-feat-6",
+        "title": "100% Air-Gapped Network Autonomy",
+        "desc": "Operates completely severed from external cloud networks. Zero recurring bandwidth fees, zero telemetry leaks, and zero downtime during fiber cuts."
+      }
+    ]
   },
   "ananda": {
     "header": {
@@ -535,40 +590,52 @@
     "scheduleSimulation": "Schedule Simulation",
     "heroSlides": [
       {
-        "id": "urban-microclimate",
+        "id": "riverside_skyline",
         "category": "City-Scale Atmospheric Modeling",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433129/uandwelabs/cms/hero_ananda_urban_physics_1795433127739.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433129/uandwelabs/cms/hero_ananda_urban_physics_1795433127739.jpg",
-        "headline": "Simulation Before Foundation.",
-        "title": "Simulation Before Foundation.",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505955/uandwelabs/cms/Golden_Hour_Skyline_by_the_Riverside_1795505954604.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505955/uandwelabs/cms/Golden_Hour_Skyline_by_the_Riverside_1795505954604.jpg",
+        "headline": "Healthy Living",
+        "title": "Architecture Meets Physics.",
         "subtitle": "Predict thermal heat island mitigation, storm water runoff dynamics, and natural ventilation corridors before laying a single cubic meter of concrete.",
-        "desc": "Predict thermal heat island mitigation, storm water runoff dynamics, and natural ventilation corridors before laying a single cubic meter of concrete.",
+        "desc": "Modeling golden-hour solar glare, thermal heat islands, and lakeside wind corridors across high-rise glass towers and wooded avenues.",
         "ctaText": "Schedule Technical Review"
       },
       {
-        "id": "biophilic-exoskeleton",
-        "category": "Passive Solar Architecture",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433136/uandwelabs/cms/ananda_hero_exoskeleton_1795433134903.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433136/uandwelabs/cms/ananda_hero_exoskeleton_1795433134903.jpg",
+        "id": "courtyard_windflow",
+        "category": "Passive Cross-Ventilation",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505959/uandwelabs/cms/Golden-Hour_Courtyard_Windflow_1795505958136.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505959/uandwelabs/cms/Golden-Hour_Courtyard_Windflow_1795505958136.jpg",
         "headline": "Zero-Energy Microclimate Engineering.",
-        "title": "Zero-Energy Microclimate Engineering.",
+        "title": "Built for the Breeze.",
         "subtitle": "Self-cooling architectural geometries that eliminate mechanical HVAC tonnage through natural Venturi pressure drafts.",
-        "desc": "Self-cooling architectural geometries that eliminate mechanical HVAC tonnage through natural Venturi pressure drafts.",
+        "desc": "Simulating natural cross-ventilation, convective pressure drafts, and thermal comfort through tree-lined courtyards and shaded residential terraces.",
         "ctaText": "Schedule Technical Review"
       },
       {
-        "id": "waterway-masterplan",
+        "id": "waterway_masterplan",
         "category": "Biophilic Hydrology",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433134/uandwelabs/cms/geminiEcoCourtyard_1795433132756.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433134/uandwelabs/cms/geminiEcoCourtyard_1795433132756.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505954/uandwelabs/cms/Gemini_Generated_Image_huaymkhuaymkhuay_1795505953438.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505954/uandwelabs/cms/Gemini_Generated_Image_huaymkhuaymkhuay_1795505953438.jpg",
         "headline": "Water Meets Architecture.",
         "title": "Water Meets Architecture.",
         "subtitle": "2D shallow water differential hydrology and biophilic cooling for resilient masterplans.",
-        "desc": "2D shallow water differential hydrology and biophilic cooling for resilient masterplans.",
+        "desc": "Predicting stormwater runoff, waterfront microclimates, and cooling airflow across tiered garden rooftops and green residential waterways.",
         "ctaText": "Schedule Technical Review"
       }
     ],
     "coreTitle": "The Architecture of Innovation",
+    "duality": {
+      "residentialLabel": "Residential Living",
+      "commercialLabel": "Commercial Scale",
+      "resSolarImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505958/uandwelabs/cms/Golden_Hour_Urban_Shadow_Analysis_1795505957033.jpg",
+      "resEarthquakeImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1797247565/uandwelabs/cms/ananda_res_earthquake_1797247564328.webp",
+      "resWindImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505912/uandwelabs/cms/Aerial_Windflow_Over_Residential_Park_1795505909461.jpg",
+      "resFloodImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505968/uandwelabs/cms/Storm-Flooded_Residential_Neighborhood_1795505967704.jpg",
+      "commSolarImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505964/uandwelabs/cms/Modern_Campus_Plaza_with_Dramatic_Shadows_1795505963123.jpg",
+      "commEarthquakeImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1797247563/uandwelabs/cms/ananda_comm_earthquake_1797247561924.webp",
+      "commWindImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505913/uandwelabs/cms/Airflow_Streamlines_Across_a_Modern_Campus_1795505912741.jpg",
+      "commFloodImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505966/uandwelabs/cms/Rainy_Corporate_Plaza_Flood_Model_1795505965666.jpg"
+    },
     "features": [
       {
         "id": "ananda-feat-1",
@@ -631,56 +698,88 @@
         "id": 1,
         "title": "Hydro-Morphology & Blue Corridors",
         "desc": "2D Saint-Venant shallow water simulation across urban massing and waterway detention basins.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433138/uandwelabs/cms/residential_breeze_1795433136193.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505965/uandwelabs/cms/Pastel_Isometric_City_with_Blue_Waterways_1795505964263.jpg"
       },
       {
         "id": 2,
         "title": "Aerodynamic Complex Envelope",
         "desc": "LBM aerodynamic streamlines and vortex wake modeling around high-rise tower geometries.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433139/uandwelabs/cms/ananda_indian_bangalore_ubcity_1795433137879.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505934/uandwelabs/cms/CFD_Streamlines_Around_Complex_Structure_1795505933664.jpg"
       },
       {
         "id": 3,
         "title": "Mesoscale Cityscape Streamlines",
         "desc": "Atmospheric boundary layer CFD flow vectors and convective thermal streamlines across metropolitan sectors.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433138/uandwelabs/cms/residential_breeze_1795433136193.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505948/uandwelabs/cms/Colorful_Streamlines_Over_a_Cityscape_1795505947447.jpg"
       },
       {
         "id": 4,
         "title": "Vortex Cross-Breeze Acceleration",
         "desc": "Corner vortex shedding and convective pressure differential corridors for natural passive ventilation.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433136/uandwelabs/cms/ananda_hero_exoskeleton_1795433134903.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505935/uandwelabs/cms/CFD_Streamlines_Through_Vortices_1795505934765.jpg"
       },
       {
         "id": 5,
         "title": "Building Blocks Micro-Airflow",
         "desc": "Pedestrian-level aerodynamic comfort and wake diversion across dense modular urban blocks.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433138/uandwelabs/cms/residential_breeze_1795433136193.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505933/uandwelabs/cms/CFD_Flow_Around_Building_Blocks_1795505932699.jpg"
       },
       {
         "id": 6,
         "title": "Grid Cavity Boundary Layer Flow",
         "desc": "High-resolution microclimate airflow streamlines and recirculating vortex simulation in urban cavities.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433139/uandwelabs/cms/ananda_indian_bangalore_ubcity_1795433137879.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505949/uandwelabs/cms/Crisp_CFD_Streamlines_in_a_Grid_Cavity_1795505948507.jpg"
       },
       {
         "id": 7,
         "title": "Structural Wireframe CFD Grid",
         "desc": "Sub-meter wind velocity vectors and turbulence kinetic energy solved through structural wireframe matrices.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433138/uandwelabs/cms/residential_breeze_1795433136193.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505937/uandwelabs/cms/CFD_Streamlines_Through_Wireframe_Grid__1__1795505936089.jpg"
       },
       {
         "id": 8,
         "title": "Metropolitan Massing Masterplan",
         "desc": "Multi-acre urban physics convergence, solar diurnal ray-casting, and environmental massing analysis.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433136/uandwelabs/cms/ananda_hero_exoskeleton_1795433134903.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505963/uandwelabs/cms/Isometric_Gray_City_Massing_Model_1795505962177.jpg"
       }
     ],
     "cta": {
       "title": "Ready to shape the future?",
       "desc": "Deploy GPU ray-casting, aerodynamic wind CFD, and flood hydrology on your next architectural development with our engineering team.",
       "buttonText": "Schedule Simulation Consultation"
-    }
+    },
+    "capabilities": [
+      {
+        "id": "ananda-feat-1",
+        "title": "Diurnal Solar Ray-Casting",
+        "desc": "Sub-meter solar azimuth and altitude computation based on NOAA astronomical ephemeris tables and surrounding urban morphology at 60 FPS without render queues."
+      },
+      {
+        "id": "ananda-feat-2",
+        "title": "LBM Aerodynamic Wind Solver",
+        "desc": "Lattice Boltzmann Method (LBM) fluid dynamics computing 3D airflow streamlines, corner vortex shedding, and pedestrian safety criteria in minutes."
+      },
+      {
+        "id": "ananda-feat-3",
+        "title": "2D Saint-Venant Hydrology",
+        "desc": "2D shallow water differential equations solved across high-resolution LiDAR Digital Elevation Models (DEM) for critical 100-year storm climate resilience."
+      },
+      {
+        "id": "ananda-feat-4",
+        "title": "Passive Cross-Breeze Corridors",
+        "desc": "Window-to-window cross-ventilation analysis and courtyard convective pressure differentials enabling zero-energy natural convective cooling."
+      },
+      {
+        "id": "ananda-feat-5",
+        "title": "Daylight Autonomy & Glare Shield",
+        "desc": "Calculates spatial daylight autonomy (sDA) and annual sunlight exposure (ASE), optimizing exterior louvers without blocking panoramic views."
+      },
+      {
+        "id": "ananda-feat-6",
+        "title": "Native BIM & LiDAR Ingestion",
+        "desc": "Instant geometry ingestion of Revit IFC files, Rhino geometries, and 3D GeoTIFF matrices with zero coordinate conversion friction."
+      }
+    ]
   },
   "dara": {
     "header": {
@@ -697,26 +796,26 @@
     "heroButtonText": "Request Demo",
     "heroSlides": [
       {
-        "id": "vital-radar",
-        "category": "Non-Invasive Continuous Care",
+        "id": "talking-clock",
+        "category": "Assistive Acoustic Engineering",
         "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795424401/uandwelabs/cms/Hands_Cradling_a_Dynamic_Heart_1795424399358.jpg",
         "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795424401/uandwelabs/cms/Hands_Cradling_a_Dynamic_Heart_1795424399358.jpg",
-        "headline": "Caring Without Intruding.",
-        "title": "Caring Without Intruding.",
-        "subtitle": "Sub-millimeter micro-motion radar tracks resting heart rate, respiratory cadence, and sudden falls without cameras or wearable wristbands.",
-        "desc": "Sub-millimeter micro-motion radar tracks resting heart rate, respiratory cadence, and sudden falls without cameras or wearable wristbands.",
-        "ctaText": "Request Pilot Evaluation"
+        "headline": "Senior Care. Invisible by Design.",
+        "title": "Senior Care. Invisible by Design.",
+        "subtitle": "Displays the time with high-contrast digits and announces the exact time aloud upon button press through the built-in acoustic speaker.",
+        "desc": "Displays the time with high-contrast digits and announces the exact time aloud upon button press through the built-in acoustic speaker.",
+        "ctaText": "Request Demo"
       },
       {
-        "id": "elder-companion",
-        "category": "Dignified Ambient Living",
+        "id": "fall-detection",
+        "category": "60 GHz Micro-Motion Radar",
         "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795424401/uandwelabs/cms/Hands_Cradling_a_Dynamic_Heart_1795424399358.jpg",
         "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795424401/uandwelabs/cms/Hands_Cradling_a_Dynamic_Heart_1795424399358.jpg",
-        "headline": "Instant Fall Verification in < 400ms.",
-        "title": "Instant Fall Verification in < 400ms.",
-        "subtitle": "High-precision Doppler radar spatial signatures confirm emergency falls instantly, notifying caregivers while preserving patient dignity.",
-        "desc": "High-precision Doppler radar spatial signatures confirm emergency falls instantly, notifying caregivers while preserving patient dignity.",
-        "ctaText": "Request Pilot Evaluation"
+        "headline": "Sub-Millimeter Fall Detection.",
+        "title": "Sub-Millimeter Fall Detection.",
+        "subtitle": "Continuous micro-motion radar monitors room occupants and instantly dispatches emergency assistance if a fall is detected with zero cameras.",
+        "desc": "Continuous micro-motion radar monitors room occupants and instantly dispatches emergency assistance if a fall is detected with zero cameras.",
+        "ctaText": "Request Demo"
       },
       {
         "id": "torch-light",
@@ -727,7 +826,7 @@
         "title": "Built-in Torch & Night Illumination.",
         "subtitle": "Downward-focused gentle night illumination automatically guides footsteps in unlit corridors and bedside pathways.",
         "desc": "Downward-focused gentle night illumination automatically guides footsteps in unlit corridors and bedside pathways.",
-        "ctaText": "Request Pilot Evaluation"
+        "ctaText": "Request Demo"
       }
     ],
     "clock": {
@@ -860,7 +959,7 @@
       "authorRole": "Edge Silicon Systems Lead",
       "date": "October 15, 2026",
       "readTime": "10 min read",
-      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772172/uandwelabs/cms/aura-expressway-lpr_1795772170091.jpg",
       "tags": [
         "128-TOPS NPU",
         "Highway LPR",
@@ -876,7 +975,8 @@
           "label": "Target Velocity Max",
           "value": "180 km/h"
         }
-      ]
+      ],
+      "body": "Modern transportation corridors demand split-second verification without the latency penalty or privacy risks of cloud roundtrips.\n\nBy embedding 128-TOPS neural accelerators directly behind high-speed CMOS optical sensors, Aura executes deep convolutional inferencing locally. Plate recognition, vehicle classification, and velocity tracking operate synchronously at 60 frames per second with sub-millisecond actuation relays."
     },
     {
       "id": "passive-cross-ventilation",
@@ -904,7 +1004,8 @@
           "label": "Wind Velocity Boost",
           "value": "2.4x"
         }
-      ]
+      ],
+      "body": "Airflow behaves according to fluid dynamics principles that can be harnessed through smart building geometry.\n\nThrough Lattice Boltzmann simulations of localized hillside topography, Ananda models natural pressure differentials. Positioning clerestory louvers along prevailing thermal drafts generates a continuous gentle air exchange, keeping indoor temperatures comfortable while slashing electrical refrigeration costs."
     },
     {
       "id": "assistive-audio-psychology",
@@ -932,62 +1033,172 @@
           "label": "Night Orientation",
           "value": "99.4%"
         }
-      ]
+      ],
+      "body": "High-pitched alarm frequencies commonly used in commercial electronics cause sensory overload and disorientation in older adults.\n\nDara was engineered with custom acoustic drivers calibrated to gentle vocal formants and analog warmth. Verbal time announcements and reminder chimes are tuned to frequencies that cut through mild hearing loss without triggering anxiety spikes."
     }
   ],
-  "careers": [
-    {
-      "id": "gis-urban-simulation-lead",
-      "title": "Team Lead – Urban Flood & Flow Field Simulation (GIS)",
-      "division": "GIS & Urban Physics",
-      "category": "geospatial",
-      "location": "Bangalore, India",
-      "type": "Full-Time",
-      "exp": "7–15 Years",
-      "desc": "Lead an engineering team specializing in urban flood simulation and atmospheric microclimate wind flow fields.",
-      "skills": [
-        "ArcGIS Pro / QGIS",
-        "HEC-RAS (2D)",
-        "EPA-SWMM",
-        "OpenFOAM / ANSYS Fluent",
-        "LiDAR Processing"
-      ]
+  "careers": {
+    "hero": {
+      "headline": "Build What Endures. Careers at UANDWE Labs.",
+      "subtitle": "We are expanding our research and engineering branch in Bengaluru. We bring together hardware craftsmen and computational engineers building deep technology that truly endures.",
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433142/uandwelabs/cms/about_team_discussion_1795433140845.jpg"
     },
-    {
-      "id": "edge-silicon-ai-engineer",
-      "title": "Senior Embedded Silicon & Edge AI Engineer",
-      "division": "Physical AI / Hardware",
-      "category": "physicalAi",
-      "location": "Bangalore, India",
-      "type": "Full-Time",
-      "exp": "4–8 Years",
-      "desc": "Design and optimize INT8 deep neural networks executing directly on NPU hardware with sub-millisecond latencies.",
-      "skills": [
-        "TensorRT",
-        "C / C++",
-        "V4L2 Camera Drivers",
-        "NPU Accelerators",
-        "FPGA / Verilog"
-      ]
-    },
-    {
-      "id": "mmwave-radar-signal-lead",
-      "title": "Lead Biomedical Radar Signal Processing Engineer",
-      "division": "Ambient Healthcare",
-      "category": "healthcare",
-      "location": "Bangalore, India",
-      "type": "Full-Time",
-      "exp": "5–10 Years",
-      "desc": "Develop micro-Doppler radar algorithms to extract millimeter-precision thoracic chest displacement and vital signs.",
-      "skills": [
-        "FMCW Radar (60GHz/77GHz)",
-        "Micro-Doppler FFT",
-        "MATLAB / Python",
-        "Embedded C",
-        "Biometric DSP"
-      ]
-    }
-  ],
+    "convictions": [
+      {
+        "num": "01",
+        "title": "Curiosity Over Consensus",
+        "desc": "The biggest breakthroughs happen when you question established conventions. We encourage bold experiments, challenging assumptions, and following curiosity wherever the data leads."
+      },
+      {
+        "num": "02",
+        "title": "High-Trust Autonomy",
+        "desc": "We don’t believe in micro-management or endless status meetings. We hire brilliant, driven individuals, give them the best tools, and trust them to make decisions and execute."
+      },
+      {
+        "num": "03",
+        "title": "Obsessive Craftsmanship",
+        "desc": "Details make the product. From elegant algorithmic architecture to precision physical materials, we hold ourselves to the highest standards of quality and refinement."
+      },
+      {
+        "num": "04",
+        "title": "Meaningful Impact",
+        "desc": "We dedicate our careers to solving problems that truly matter. Every system we ship is built to improve lives, respect privacy, and leave a positive, enduring mark on the world."
+      }
+    ],
+    "lifeBenches": [
+      {
+        "title": "From Wild Ideas to Living Cities",
+        "desc": "We explore how breezes flow through neighborhood courtyards, how sunlight naturally warms living rooms, and how future buildings can live in gentle harmony with nature.",
+        "tag": "IMAGINING TOMORROW",
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505914/uandwelabs/cms/ananda_hero_1795505913763.jpg"
+      },
+      {
+        "title": "Whiteboards, Warm Chai & Making Things",
+        "desc": "No corporate red tape or endless slide decks. A fresh spark sketched over lunch often turns into a real, working prototype you can hold and test in your hands by Friday afternoon.",
+        "tag": "THE MAKER SPIRIT",
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433148/uandwelabs/cms/about_team_brainstorm_1795433146739.jpg"
+      },
+      {
+        "title": "Tech That Cares Without Getting in the Way",
+        "desc": "From looking out for elders at home without intrusive cameras to creating calmer everyday spaces, we build thoughtful technology that puts human comfort, peace of mind, and dignity first.",
+        "tag": "HUMAN-FIRST IMPACT",
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433149/uandwelabs/cms/about_indian_team_1_1795433147917.jpg"
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Uncapped Research Benches",
+        "desc": "Direct access to cutting-edge FPGA stations, precision CNC milling, dedicated GPU clusters, and specialized RF anechoic chambers."
+      },
+      {
+        "title": "Intellectual Sovereignty",
+        "desc": "Full co-authorship on patent filings, peer-reviewed technical journal publications, and open-source mathematical solver releases."
+      },
+      {
+        "title": "Comprehensive Health & Care",
+        "desc": "100% premium health, dental, and vision insurance for you and your dependents, plus mental wellness and clinical emergency support."
+      },
+      {
+        "title": "Bengaluru Campus & Relocation",
+        "desc": "Comprehensive relocation packages to Bengaluru, ergonomic Herman Miller benches, catered nutritious meals, and high-performance mobile hardware."
+      }
+    ],
+    "items": [
+      {
+        "id": "gis-urban-simulation-lead",
+        "title": "Team Lead – Urban Flood & Flow Field Simulation (GIS)",
+        "division": "GIS & Urban Physics",
+        "category": "geospatial",
+        "location": "Bangalore, India",
+        "type": "Full-Time",
+        "exp": "7–15 Years",
+        "desc": "Lead an engineering team specializing in urban flood simulation and atmospheric microclimate wind flow fields.",
+        "skills": [
+          "ArcGIS Pro / QGIS",
+          "HEC-RAS (2D)",
+          "EPA-SWMM",
+          "OpenFOAM / ANSYS Fluent",
+          "LiDAR Processing"
+        ],
+        "responsibilities": [
+          "Lead multi-scale CFD and hydrological simulation pipelines for architectural master planning.",
+          "Collaborate with civil engineers and urban designers to validate flood mitigation infrastructure.",
+          "Publish peer-reviewed research on urban heat island reduction through aerodynamic massing."
+        ],
+        "requirements": [
+          "B.Tech / M.Tech in Civil Engineering, Environmental Fluid Mechanics, or GIS.",
+          "Extensive experience with 2D hydrodynamic solvers and GPU-accelerated CFD."
+        ],
+        "benefits": [
+          "Competitive compensation & equity options",
+          "Comprehensive health coverage",
+          "Flexible hybrid studio environment"
+        ]
+      },
+      {
+        "id": "edge-silicon-ai-engineer",
+        "title": "Senior Embedded Silicon & Edge AI Engineer",
+        "division": "Physical AI / Hardware",
+        "category": "physicalAi",
+        "location": "Bangalore, India",
+        "type": "Full-Time",
+        "exp": "4–8 Years",
+        "desc": "Design and optimize INT8 deep neural networks executing directly on NPU hardware with sub-millisecond latencies.",
+        "skills": [
+          "TensorRT",
+          "C / C++",
+          "V4L2 Camera Drivers",
+          "NPU Accelerators",
+          "FPGA / Verilog"
+        ],
+        "responsibilities": [
+          "Optimize deep vision models for sub-millisecond execution on edge NPUs.",
+          "Develop low-level Linux camera drivers and DMA memory buffer pipelines.",
+          "Architect hardware-level cryptographic key storage and tamper detection."
+        ],
+        "requirements": [
+          "Degree in Electrical Engineering, Computer Science, or equivalent.",
+          "Strong mastery of modern C/C++, embedded Linux, and hardware acceleration architectures."
+        ],
+        "benefits": [
+          "Generous hardware experimentation budget",
+          "Relocation assistance to Bengaluru",
+          "Full healthcare benefits"
+        ]
+      },
+      {
+        "id": "mmwave-radar-signal-lead",
+        "title": "Lead Biomedical Radar Signal Processing Engineer",
+        "division": "Ambient Healthcare",
+        "category": "healthcare",
+        "location": "Bangalore, India",
+        "type": "Full-Time",
+        "exp": "5–10 Years",
+        "desc": "Develop micro-Doppler radar algorithms to extract millimeter-precision thoracic chest displacement and vital signs.",
+        "skills": [
+          "FMCW Radar (60GHz/77GHz)",
+          "Micro-Doppler FFT",
+          "MATLAB / Python",
+          "Embedded C",
+          "Biometric DSP"
+        ],
+        "responsibilities": [
+          "Design micro-Doppler signal processing algorithms for non-contact heart and respiration extraction.",
+          "Develop machine learning classifiers for acute fall detection and posture estimation.",
+          "Conduct clinical validation trials in partnership with senior healthcare facilities."
+        ],
+        "requirements": [
+          "Advanced degree in Signal Processing, Biomedical Engineering, or RF systems.",
+          "Proven track record with mmWave FMCW radar systems and Doppler radar signal modeling."
+        ],
+        "benefits": [
+          "Impactful mission focused on elder care dignity",
+          "Competitive salary & bonus",
+          "Annual wellness stipend"
+        ]
+      }
+    ]
+  },
   "about": {
     "hero": {
       "headline": "We Shape What Tomorrow Endures.",
@@ -1049,19 +1260,25 @@
     ],
     "team": [
       {
+        "id": "team-1",
         "name": "Dr. Arjun Varma",
         "role": "Chief Scientist & Systems Architect",
-        "focus": "Physical AI & Neural Silicon"
+        "focus": "Physical AI & Neural Silicon",
+        "bio": "Over 18 years pioneering ultra-low-power edge computing architectures and deterministic hardware controllers."
       },
       {
+        "id": "team-2",
         "name": "Meera Nambiar",
         "role": "Head of Industrial Design",
-        "focus": "Biomimetic Hardware & Materials"
+        "focus": "Biomimetic Hardware & Materials",
+        "bio": "Former lead hardware designer crafting tactile, human-centered physical products and ruggedized exterior enclosures."
       },
       {
+        "id": "team-3",
         "name": "Rohan Deshmukh",
         "role": "Lead GeoSpatial Physicist",
-        "focus": "CFD Aerodynamics & Urban Microclimate"
+        "focus": "CFD Aerodynamics & Urban Microclimate",
+        "bio": "Specialist in GPU-accelerated Lattice Boltzmann fluid simulations and large-scale environmental terrain modeling."
       }
     ],
     "perspectives": [
@@ -1100,7 +1317,10 @@
   "privacyPolicy": {
     "contact": {
       "contactEmail": "privacy@uandwelabs.com",
-      "label": "Direct Inquiry"
+      "label": "Direct Inquiry",
+      "officeHeading": "OFFICE OF DATA PROTECTION & SOVEREIGNTY",
+      "officeName": "UandWe Labs Engineering Campus",
+      "officeAddress": "Bengaluru, Karnataka 560001, India"
     },
     "hero": {
       "titleLine1": "Privacy Policy &",
@@ -1152,6 +1372,9 @@
         "title": "5. Data Protection Officer & Inquiries",
         "content": "For formal privacy inquiries, cryptographic audits, or data deletion requests, contact our engineering desk at the Office of Data Protection & Sovereignty, Bengaluru, Karnataka, India.",
         "bulletPoints": "",
+        "officeHeading": "OFFICE OF DATA PROTECTION & SOVEREIGNTY",
+        "officeName": "UandWe Labs Engineering Campus",
+        "officeAddress": "Bengaluru, Karnataka 560001, India",
         "contactEmail": "privacy@uandwelabs.com"
       }
     ]
