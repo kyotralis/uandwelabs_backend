@@ -1,4 +1,10 @@
 {
+  "crons": [
+    {
+      "path": "/api/backup/run",
+      "schedule": "30 20 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/api/(.*)",

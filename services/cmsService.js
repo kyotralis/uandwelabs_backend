@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'url';
 import { writeQuery, readQuery } from '../config/neo4j.js';
 import { DEFAULT_CMS_DATA } from '../data/defaultCms.js';
@@ -100,6 +99,226 @@ function getChangedFields(prevPage, nextPage) {
     }
   }
   return changed;
+}
+
+const joinHeadingParts = (...parts) =>
+  parts
+    .map((p) => (typeof p === 'string' ? p.trim() : ''))
+    .filter(Boolean)
+    .join(' ');
+
+const SECTION_HEADING_MAP = {
+  settings: {
+    header: () => 'Header',
+    footer: () => 'Footer',
+    commonCta: (d) => d?.commonCta?.title || 'Common Call-to-Action',
+    blogsHero: () => 'Blogs Hero Section',
+    companyName: () => 'Company & Contact Settings',
+    contactEmail: () => 'Company & Contact Settings',
+    contactPhone: () => 'Company & Contact Settings',
+    officeAddress: () => 'Company & Contact Settings',
+    socialLinks: () => 'Company & Contact Settings',
+    footerTagline: () => 'Company & Contact Settings',
+    logo: () => 'Company & Contact Settings',
+  },
+  home: {
+    hero: () => 'Hero Section',
+    heroSlides: () => 'Hero Section',
+    beliefs: (d) =>
+      d?.beliefs?.title ||
+      joinHeadingParts(d?.beliefs?.title1, d?.beliefs?.title2) ||
+      'What We Believe In',
+    geoSpatial: (d) =>
+      [d?.geoSpatial?.title, d?.geoSpatial?.subtitle].filter(Boolean).join(' - ') ||
+      'Ananda - Geo Spatial',
+    geoSpatialSlides: (d) =>
+      [d?.geoSpatial?.title, d?.geoSpatial?.subtitle].filter(Boolean).join(' - ') ||
+      'Ananda - Geo Spatial',
+    healthcare: (d) =>
+      [d?.healthcare?.title, d?.healthcare?.subtitle].filter(Boolean).join(' - ') ||
+      'Dara - Healthcare',
+    healthcareSlides: (d) =>
+      [d?.healthcare?.title, d?.healthcare?.subtitle].filter(Boolean).join(' - ') ||
+      'Dara - Healthcare',
+    metrics: () => 'Metrics',
+    contactSection: (d) => d?.contactSection?.title || 'Start a Conversation.',
+  },
+  ananda: {
+    header: () => 'Hero Section',
+    heroSlides: () => 'Hero Section',
+    heroDefaultTitle: () => 'Hero Section',
+    heroCommercialFallbackDesc: () => 'Hero Section',
+    heroResidentialFallbackDesc: () => 'Hero Section',
+    scheduleSimulation: () => 'Hero Section',
+    coreTitle: (d) => d?.coreTitle || 'The Architecture of Innovation',
+    features: (d) => d?.coreTitle || 'The Architecture of Innovation',
+    capabilities: (d) => d?.coreTitle || 'The Architecture of Innovation',
+    duality: () => 'Residential & Commercial Duality',
+    perspectivesTitle: (d) => d?.perspectivesTitle || 'Architect & Engineering Perspectives',
+    testimonials: (d) => d?.perspectivesTitle || 'Architect & Engineering Perspectives',
+    caseStudiesTitle: (d) => d?.caseStudiesTitle || 'Built on Ananda',
+    mosaicStudies: (d) => d?.caseStudiesTitle || 'Built on Ananda',
+    caseStudies: (d) => d?.caseStudiesTitle || 'Built on Ananda',
+    cta: (d) => d?.cta?.title || 'Ready to shape the future?',
+  },
+  dara: {
+    header: () => 'Hero Section',
+    heroSlides: () => 'Hero Section',
+    heroTitle: () => 'Hero Section',
+    heroDesc: () => 'Hero Section',
+    heroButtonText: () => 'Hero Section',
+    clock: (d) => d?.clock?.clockSectionTitle || 'Talking Clock & Built-In Speaker',
+    gallery: () => 'Gallery',
+    architectureTitle: (d) => d?.architectureTitle || 'The Architecture of Senior Autonomy',
+    features: (d) => d?.architectureTitle || 'The Architecture of Senior Autonomy',
+    pillarsTitle: (d) =>
+      joinHeadingParts(d?.pillarsTitle?.line1, d?.pillarsTitle?.line2) ||
+      'Designed Around Human Needs.',
+    pillars: (d) =>
+      joinHeadingParts(d?.pillarsTitle?.line1, d?.pillarsTitle?.line2) ||
+      'Designed Around Human Needs.',
+    privacy: (d) =>
+      joinHeadingParts(d?.privacy?.headingLine1, d?.privacy?.headingLine2) ||
+      'Your Space. Your Privacy. Your Independence.',
+    purpose: (d) =>
+      joinHeadingParts(d?.purpose?.line1, d?.purpose?.line2) ||
+      'Built for Dignity. Designed for Independence.',
+    cta: (d) => d?.cta?.title || 'Bring Dignity to Every Room',
+  },
+  aura: {
+    header: () => 'Hero Section',
+    heroSlides: () => 'Hero Section',
+    heroTitle: () => 'Hero Section',
+    heroDesc: () => 'Hero Section',
+    heroButtonText: () => 'Hero Section',
+    board: (d) =>
+      [d?.board?.title, d?.board?.subtitle].filter(Boolean).join(' - ') || 'Aura - Physical AI',
+    boardSlides: (d) =>
+      [d?.board?.title, d?.board?.subtitle].filter(Boolean).join(' - ') || 'Aura - Physical AI',
+    gallery: () => 'Hardware Gallery',
+    architectureTitle: (d) => d?.architectureTitle || 'The Architecture of Autonomous Edge Silicon',
+    features: (d) => d?.architectureTitle || 'The Architecture of Autonomous Edge Silicon',
+    pillarsTitle: (d) =>
+      joinHeadingParts(d?.pillarsTitle?.line1, d?.pillarsTitle?.line2) ||
+      'Designed Around Critical Missions.',
+    pillars: (d) =>
+      joinHeadingParts(d?.pillarsTitle?.line1, d?.pillarsTitle?.line2) ||
+      'Designed Around Critical Missions.',
+    security: (d) =>
+      joinHeadingParts(d?.security?.headingLine1, d?.security?.headingLine2) ||
+      'Zero Cloud Reliance. Absolute Sovereignty.',
+    purpose: (d) =>
+      joinHeadingParts(d?.purpose?.line1, d?.purpose?.line2) ||
+      'Built for Reliability. Engineered for the Edge.',
+    cta: (d) => d?.cta?.title || 'Deploy Edge Silicon on Your Perimeter',
+  },
+  about: {
+    hero: () => 'Hero Section',
+    mission: (d) => d?.mission?.title || 'Technology Made for Real Life',
+    studioStories: () => 'Where Ideas Take Shape',
+    lifecycleSteps: () => 'The Engineering Lifecycle',
+    team: () => 'Team',
+    perspectives: () => 'Peer & Partner Perspectives',
+    cta: (d) => d?.cta?.title || 'Ready to Build What Truly Matters?',
+  },
+  careers: {
+    hero: () => 'Hero Section',
+    convictions: () => 'How We Work',
+    lifeBenches: () => 'Life Inside UANDWE LABS',
+    items: () => 'Open Positions',
+    careers: () => 'Open Positions',
+    benefits: () => 'Benefits & Research Benches',
+    cta: (d) => d?.cta?.title || 'Careers Call-to-Action',
+  },
+  privacyPolicy: {
+    hero: (d) => d?.hero?.headline || 'Privacy Policy',
+    sections: () => 'Privacy Policy Clauses',
+    contact: () => 'Privacy Contact Desk',
+    contactEmail: () => 'Privacy Contact Desk',
+  },
+  termsOfService: {
+    hero: (d) => d?.hero?.headline || 'Terms of Service',
+    articles: () => 'Terms of Service Articles',
+    contact: () => 'Legal Contact Desk',
+    contactEmail: () => 'Legal Contact Desk',
+  },
+};
+
+/**
+ * Convert changed internal field keys into human-readable page section headings
+ */
+function resolveChangedSectionNames(page, changedFieldKeys, pageData) {
+  if (page === 'blogs') return ['Blogs & Articles'];
+  if (page === 'careers' && Array.isArray(pageData)) return ['Open Positions'];
+
+  const pageMap = SECTION_HEADING_MAP[page] || {};
+  const names = new Set();
+
+  for (const key of changedFieldKeys || []) {
+    if (key === '*') {
+      names.add(page === 'careers' ? 'Open Positions' : `${page} Content`);
+      continue;
+    }
+    const resolver = pageMap[key];
+    const resolved = resolver ? resolver(pageData) : key;
+    if (resolved && String(resolved).trim()) {
+      names.add(String(resolved).trim());
+    }
+  }
+
+  return names.size > 0 ? Array.from(names) : [`${page} Content`];
+}
+
+function formatDiffValue(val) {
+  if (val === undefined) return '(none)';
+  if (val === null) return 'null';
+  const str = typeof val === 'string' ? val : JSON.stringify(val);
+  const trimmed = str.length > 140 ? `${str.slice(0, 140)}...` : str;
+  return typeof val === 'string' ? `"${trimmed}"` : trimmed;
+}
+
+/**
+ * Build human-readable "field: old -> new" entries for what actually changed
+ */
+function collectValueDiffs(prevVal, nextVal, prefix = '', out = [], maxEntries = 25) {
+  if (out.length >= maxEntries) return out;
+  if (stableStringify(prevVal) === stableStringify(nextVal)) return out;
+
+  const isPrevObj = prevVal !== null && typeof prevVal === 'object';
+  const isNextObj = nextVal !== null && typeof nextVal === 'object';
+
+  if (!isPrevObj || !isNextObj) {
+    out.push(`${prefix || 'value'}: ${formatDiffValue(prevVal)} → ${formatDiffValue(nextVal)}`);
+    return out;
+  }
+
+  if (Array.isArray(prevVal) && Array.isArray(nextVal)) {
+    const maxLen = Math.max(prevVal.length, nextVal.length);
+    for (let i = 0; i < maxLen && out.length < maxEntries; i++) {
+      if (i >= prevVal.length) {
+        out.push(`${prefix}[${i}]: (added) ${formatDiffValue(nextVal[i])}`);
+      } else if (i >= nextVal.length) {
+        out.push(`${prefix}[${i}]: (removed) ${formatDiffValue(prevVal[i])}`);
+      } else {
+        collectValueDiffs(prevVal[i], nextVal[i], `${prefix}[${i}]`, out, maxEntries);
+      }
+    }
+    return out;
+  }
+
+  if (Array.isArray(prevVal) !== Array.isArray(nextVal)) {
+    out.push(`${prefix || 'value'}: ${formatDiffValue(prevVal)} → ${formatDiffValue(nextVal)}`);
+    return out;
+  }
+
+  const allKeys = new Set([...Object.keys(prevVal), ...Object.keys(nextVal)]);
+  for (const key of allKeys) {
+    if (out.length >= maxEntries) break;
+    const childPath = prefix ? `${prefix}.${key}` : key;
+    collectValueDiffs(prevVal[key], nextVal[key], childPath, out, maxEntries);
+  }
+
+  return out;
 }
 
 /**
@@ -278,12 +497,17 @@ async function readLegacyNeo4jDocument() {
 async function writeNeo4jPageUpdates(updates, updatedBy = 'admin', action = 'UPDATE') {
   if (!updates || updates.length === 0) return {};
 
-  const formatted = updates.map((item) => ({
-    page: item.page,
-    payload: JSON.stringify(item.data),
-    changedFields: item.changedFields || ['*'],
-    logId: `cmslog_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
-  }));
+  const formatted = updates.map((item) => {
+    const fieldKeys = item.changedFields || ['*'];
+    const sectionNames = resolveChangedSectionNames(item.page, fieldKeys, item.data);
+    return {
+      page: item.page,
+      payload: JSON.stringify(item.data),
+      fieldKeys,
+      sectionNames,
+      changes: item.changes || [],
+    };
+  });
 
   let records = [];
   if (action === 'MIGRATE') {
@@ -305,6 +529,7 @@ async function writeNeo4jPageUpdates(updates, updatedBy = 'admin', action = 'UPD
       Promise.all(
         formatted.map((item) => {
           const logLabel = getPageLogLabel(item.page);
+          const idPrefix = logLabel.toLowerCase();
           return writeQuery(
             `MERGE (p:CmsPage { page: $page })
              SET p.id = 'uandwe_cms_' + $page,
@@ -312,22 +537,34 @@ async function writeNeo4jPageUpdates(updates, updatedBy = 'admin', action = 'UPD
                  p.updatedAt = datetime(),
                  p.updatedBy = $updatedBy
              WITH p
+             OPTIONAL MATCH (existing)-[:FOR_PAGE]->(p)
+             WITH p, count(existing) AS existingCount
+             SET p.logSeq = CASE
+               WHEN p.logSeq IS NULL THEN existingCount + 1
+               ELSE p.logSeq + 1
+             END
+             WITH p
              CREATE (l:${logLabel} {
-               id: $logId,
+               id: $idPrefix + '_' + toString(p.logSeq),
                page: $page,
                action: $action,
-               changedFields: $changedFields,
+               sectionNames: $sectionNames,
+               changedFields: $sectionNames,
+               changes: $changes,
+               fieldKeys: $fieldKeys,
                updatedBy: $updatedBy,
                updatedAt: datetime()
              })
              CREATE (l)-[:FOR_PAGE]->(p)
-             RETURN p.page AS page, toString(p.updatedAt) AS updatedAt, p.updatedBy AS updatedBy`,
+             RETURN p.page AS page, toString(p.updatedAt) AS updatedAt, p.updatedBy AS updatedBy, l.id AS logId`,
             {
               page: item.page,
               payload: item.payload,
-              logId: item.logId,
+              idPrefix,
               action,
-              changedFields: item.changedFields,
+              sectionNames: item.sectionNames,
+              changes: item.changes,
+              fieldKeys: item.fieldKeys,
               updatedBy,
             }
           );
@@ -589,6 +826,7 @@ export async function updateCmsContent(nextData, updatedBy = 'admin', options = 
           page,
           data: nextVal,
           changedFields: getChangedFields(prevVal, nextVal),
+          changes: collectValueDiffs(prevVal, nextVal),
         });
       }
     }
@@ -655,6 +893,7 @@ export async function updateCmsPage(page, pageData, updatedBy = 'admin') {
             page,
             data: nextPageVal,
             changedFields: getChangedFields(prevVal, nextPageVal),
+            changes: collectValueDiffs(prevVal, nextPageVal),
           },
         ],
         updatedBy,
@@ -702,7 +941,10 @@ export async function getCmsHistory({ page = null, limit = 50 } = {}) {
          RETURN l.id AS id,
                 COALESCE(l.page, p.page) AS page,
                 l.action AS action,
+                COALESCE(l.sectionNames, l.changedFields) AS sectionNames,
                 l.changedFields AS changedFields,
+                l.changes AS changes,
+                l.fieldKeys AS fieldKeys,
                 l.updatedBy AS updatedBy,
                 toString(l.updatedAt) AS updatedAt
          ORDER BY l.updatedAt DESC
@@ -716,7 +958,10 @@ export async function getCmsHistory({ page = null, limit = 50 } = {}) {
       id: rec.get('id'),
       page: rec.get('page'),
       action: rec.get('action'),
+      sectionNames: rec.get('sectionNames') || [],
       changedFields: rec.get('changedFields') || [],
+      changes: rec.get('changes') || [],
+      fieldKeys: rec.get('fieldKeys') || [],
       updatedBy: rec.get('updatedBy'),
       updatedAt: rec.get('updatedAt'),
     }));

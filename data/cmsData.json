@@ -945,7 +945,39 @@
       "title": "Bring Dignity to Every Room",
       "subtitle": "Request a live hardware demonstration or schedule a consultation with our geriatric engineering team in Bengaluru.",
       "buttonText": "Request Demo"
-    }
+    },
+    "capabilities": [
+      {
+        "id": "dara-feat-1",
+        "title": "Talking Clock & Multi-Language Voice",
+        "desc": "Displays the current time with high-contrast digits and announces the exact time aloud upon button press through the built-in acoustic speaker with multi-language voice support."
+      },
+      {
+        "id": "dara-feat-2",
+        "title": "Built-in Torch Light",
+        "desc": "Integrated downward-focused torch light engineered to help elderly users navigate safely in dark rooms, unlit hallways, and during nighttime without fumbling for wall switches."
+      },
+      {
+        "id": "dara-feat-3",
+        "title": "Optical Magnifying Glass",
+        "desc": "Integrated magnifying glass that helps elderly users effortlessly read small text, labels, medicine names, prescription dosages, and other small household objects."
+      },
+      {
+        "id": "dara-feat-4",
+        "title": "Rise-to-Wake Display",
+        "desc": "Solid-state motion sensors automatically activate and illuminate the clock and display the instant the user raises or lifts the device from the dock or table."
+      },
+      {
+        "id": "dara-feat-5",
+        "title": "Fall Detection & Emergency Alert",
+        "desc": "Detects when the user experiences a fall anywhere in the room and immediately dispatches an emergency alert without requiring any wearables or cameras."
+      },
+      {
+        "id": "dara-feat-6",
+        "title": "100% Optical Dignity & Autonomous Battery",
+        "desc": "Engineered with zero cameras for complete personal privacy, supported by a magnetic Qi dock offering 30 days of autonomous battery backup."
+      }
+    ]
   },
   "blogs": [
     {

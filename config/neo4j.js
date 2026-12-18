@@ -34,7 +34,7 @@ export async function initNeo4j() {
     let serverInfo;
     try {
       serverInfo = await driver.getServerInfo();
-      console.log(`[Neo4j] Connected to server: ${serverInfo.address} (${serverInfo.agent})`);
+      console.log("[Neo4j] Connected to backend");
     } catch (authErr) {
       // If initialUser failed and it wasn't 'neo4j', automatically try default 'neo4j' user
       if (initialUser !== 'neo4j') {
@@ -43,7 +43,7 @@ export async function initNeo4j() {
           await driver.close().catch(() => {});
           driver = createDriver('neo4j');
           serverInfo = await driver.getServerInfo();
-          console.log(`[Neo4j] Successfully connected to server with "neo4j": ${serverInfo.address}`);
+          console.log("[Neo4j] Successfully connected to server with neo4j");
         } catch (retryErr) {
           throw authErr;
         }

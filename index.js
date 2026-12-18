@@ -7,7 +7,9 @@ import ttsRoutes from './routes/tts.js';
 import contactRoutes from './routes/contact.js';
 import analyticsRoutes from './routes/analytics.js';
 import adminAnalyticsRoutes from './routes/adminAnalytics.js';
+import backupRoutes from './routes/backup.js';
 import { initNeo4j, closeNeo4j } from './config/neo4j.js';
+import { runNeo4jBackupToDrive } from './services/backupService.js';
 
 dotenv.config();
 
@@ -60,6 +62,7 @@ app.get('/', (req, res) => {
       cms: '/api/cms',
       auth: '/api/auth',
       contact: '/api/contact',
+      backup: '/api/backup',
     },
   });
 });
@@ -81,6 +84,7 @@ app.use('/api/tts', ttsRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/admin/analytics', adminAnalyticsRoutes);
+app.use('/api/backup', backupRoutes);
 
 // 404 handler for unknown routes
 app.use((req, res) => {
@@ -110,9 +114,28 @@ if (!process.env.VERCEL) {
     console.log(`===============================================`);
 
     // Initialize Neo4j connectivity
-    await initNeo4j().catch((err) => {
+    const neoReady = await initNeo4j().catch((err) => {
       console.warn('[Neo4j] Initial connection warning:', err.message);
+      return false;
     });
+
+    // Run automatic backup to Google Drive on local server startup (when configured)
+    if (
+      neoReady &&
+      process.env.GDRIVE_CLIENT_ID &&
+      process.env.GDRIVE_CLIENT_SECRET &&
+      process.env.GDRIVE_REFRESH_TOKEN
+    ) {
+      runNeo4jBackupToDrive({ skipIfExistsToday: true })
+        .then((res) => {
+          console.log(
+            `✅ [Backup] Startup check complete: ${res.filesUploaded} uploaded, ${res.filesSkipped} skipped (${res.exportedAtIst})`
+          );
+        })
+        .catch((err) => {
+          console.warn('[Backup] Startup backup skipped/failed:', err.message);
+        });
+    }
   });
 
   // Graceful shutdown
